@@ -1,0 +1,6 @@
+{
+  "name": "Lady Wings",
+  "description": "Women-focused two-wheeler and four-wheeler driving training in Pollachi, Tamil Nadu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
