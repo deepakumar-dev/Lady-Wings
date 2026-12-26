@@ -51,13 +51,14 @@
     /* Navigation links (point to Home page sections now; ready for future separate pages) */
     navigation: [
       { label: 'Home', href: '#home' },
-      { label: 'About', href: '#instructor' },
       { label: 'Courses', href: '#courses' },
-      { label: 'Offers', href: '#offers' },
-      { label: '2-Wheeler', href: '#two-wheeler-details' },
-      { label: '4-Wheeler', href: '#four-wheeler-details' },
-      { label: 'Rules & Conditions', href: '#rules-conditions' },
-      { label: 'FAQs', href: '#faqs' },
+      { label: '2-Wheeler', href: '#two-wheeler' },
+      { label: '4-Wheeler', href: '#four-wheeler' },
+      { label: 'Journey', href: '#journey' },
+      { label: 'Rules & Conditions', href: '#road-signs' },
+      { label: 'Reviews', href: '#reviews' },
+      { label: 'FAQ', href: '#faq' },
+      { label: 'Enquiry', href: '#enquiry' },
       { label: 'Contact', href: '#contact' }
     ],
 
@@ -638,34 +639,59 @@
 
     rtoChecklist: [
       {
-        id: 'age-proof',
-        title: 'Age Proof (18+ Years)',
-        detail: 'Aadhaar Card, Voter ID, Passport, School Transfer Certificate, or Birth Certificate.'
-      },
-      {
-        id: 'address-proof',
-        title: 'Address Proof',
-        detail: 'Aadhaar Card, Ration Card, Voter ID, Passport, or recent utility bill.'
+        id: 'aadhaar-age',
+        title: 'Aadhaar Card / Age Proof (18+ years)',
+        detail: 'Official government age and identity proof required for learner and permanent licence application.'
       },
       {
         id: 'photos-sign',
-        title: 'Passport Photos & Digital Signature',
-        detail: 'Recent passport-size photographs and clear signature for Parivahan application.'
+        title: 'Passport-size photos & signature',
+        detail: 'Recent passport-size photographs and digital signature for Parivahan RTO application.'
       },
       {
-        id: 'form-medical',
-        title: 'Self-Declaration Form 1 / Medical Form 1A',
-        detail: 'Physical fitness declaration (Form 1) or doctor’s Form 1A if applicable by age/rule.'
+        id: 'llr-approved',
+        title: 'Learner’s Licence (LLR) Approved',
+        detail: 'Approved LLR held for at least 30 days before taking the permanent driving test.'
       },
       {
-        id: 'existing-ll',
-        title: 'Valid Learner’s Licence (for DL Stage)',
-        detail: 'Required at least 30 days old (and under 6 months) when booking the Permanent DL test.'
+        id: 'h-track',
+        title: 'H Track Practice Completed',
+        detail: 'Mastered figure-8 and H-track smooth manoeuvres on the practice ground.'
       },
       {
-        id: 'vehicle-docs',
-        title: 'Vehicle RC, Insurance & PUC (if using own vehicle)',
-        detail: 'Valid Registration Certificate, active insurance, and Pollution Under Control certificate.'
+        id: 'reverse-parking',
+        title: 'Reverse & Parking Practice Mastered',
+        detail: 'Confident parking, reverse driving, and spatial judgement.'
+      },
+      {
+        id: 'road-confidence',
+        title: 'Real Road Driving Confidence',
+        detail: 'Ready to navigate Pollachi town traffic, junctions, and signals smoothly.'
+      },
+      {
+        id: 'test-helmet',
+        title: 'Compulsory Helmet for 2-Wheeler Test',
+        detail: 'ISI-approved helmet worn securely during the scooter test track.'
+      },
+      {
+        id: 'vehicle-puc',
+        title: 'Pollution Certificate (PUC) for Vehicle',
+        detail: 'Valid Pollution Under Control certificate if using own training vehicle.'
+      },
+      {
+        id: 'vehicle-insurance',
+        title: 'Vehicle Insurance',
+        detail: 'Active third-party or comprehensive insurance papers for the test vehicle.'
+      },
+      {
+        id: 'vehicle-mirrors',
+        title: 'Vehicle with Rearview Mirrors',
+        detail: 'Both left and right rearview mirrors fitted and properly adjusted.'
+      },
+      {
+        id: 'not-modified',
+        title: 'Vehicle Not Over-Modified',
+        detail: 'Vehicle in standard RTO-compliant condition without unauthorised loud exhausts or illegal alterations.'
       }
     ],
 
@@ -675,14 +701,14 @@
         category: 'mandatory',
         categoryLabel: 'Mandatory',
         name: 'STOP',
-        meaning: 'Come to a complete halt before the stop line and check traffic before moving.'
+        meaning: 'Come to a complete halt before the stop line and check traffic before moving (car & scooter).'
       },
       {
         id: 'no-entry',
         category: 'mandatory',
         categoryLabel: 'Mandatory',
         name: 'No Entry',
-        meaning: 'Vehicles are strictly prohibited from entering this road or lane.'
+        meaning: 'Vehicles (cars and two-wheelers) are strictly prohibited from entering this road or lane.'
       },
       {
         id: 'one-way',
@@ -690,6 +716,13 @@
         categoryLabel: 'Mandatory',
         name: 'No Right Turn',
         meaning: 'Right turn is prohibited ahead; follow permitted direction signs.'
+      },
+      {
+        id: 'no-left-turn',
+        category: 'mandatory',
+        categoryLabel: 'Mandatory',
+        name: 'No Left Turn',
+        meaning: 'Left turn is prohibited ahead for both cars and scooters.'
       },
       {
         id: 'speed-limit',
@@ -704,6 +737,20 @@
         categoryLabel: 'Mandatory',
         name: 'U-Turn Prohibited',
         meaning: 'Do not make a U-turn at this stretch; continue until an authorised turning bay.'
+      },
+      {
+        id: 'horn-prohibited',
+        category: 'mandatory',
+        categoryLabel: 'Mandatory',
+        name: 'Horn Prohibited',
+        meaning: 'Do not sound horn near schools, hospitals, and silent zones.'
+      },
+      {
+        id: 'no-parking',
+        category: 'mandatory',
+        categoryLabel: 'Mandatory',
+        name: 'No Parking / No Stopping',
+        meaning: 'Parking or stopping is prohibited to keep traffic flowing smoothly.'
       },
       {
         id: 'school-ahead',
@@ -727,11 +774,32 @@
         meaning: 'Carriageway narrows or bends ahead; keep left and avoid overtaking.'
       },
       {
+        id: 'slippery-road',
+        category: 'cautionary',
+        categoryLabel: 'Cautionary',
+        name: 'Slippery Road',
+        meaning: 'Road surface may be slick when wet; avoid sudden braking or sharp steering.'
+      },
+      {
+        id: 'steep-ascent',
+        category: 'cautionary',
+        categoryLabel: 'Cautionary',
+        name: 'Steep Ascent / Descent',
+        meaning: 'In a car, use lower gear and handbrake on slopes. On a scooter, maintain steady throttle.'
+      },
+      {
         id: 'hospital',
         category: 'informatory',
         categoryLabel: 'Informatory',
         name: 'Hospital Nearby',
         meaning: 'Medical facility close by — drive quietly, avoid unnecessary honking, keep lane clear.'
+      },
+      {
+        id: 'parking-lot',
+        category: 'informatory',
+        categoryLabel: 'Informatory',
+        name: 'Parking Facility',
+        meaning: 'Designated parking bay for cars and two-wheelers.'
       }
     ],
 
@@ -790,7 +858,7 @@
 
     /* Enquiry / booking-request form status messages */
     formMessages: {
-      success: 'Enquiry sent successfully. We will contact you soon.',
+      success: 'Enquiry sent successfully, we will call you soon.',
       errorGeneric:
         'Could not send email enquiry right now. Please try clicking "Send via WhatsApp" instead or call Mrs. K. Kowsalya at 8248054355.'
     }

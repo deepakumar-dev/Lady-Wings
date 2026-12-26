@@ -120,18 +120,24 @@
 
     if (desktopNav) {
       desktopNav.innerHTML = '';
+      desktopNav.classList.add('has-slider');
       CONFIG.navigation.forEach(function (item, idx) {
         var a = el('a', 'nav-link' + (idx === 0 ? ' is-active' : ''), item.label);
         a.setAttribute('href', item.href);
         desktopNav.appendChild(a);
       });
+
+      var sliderLine = el('span', 'nav-slider-line');
+      sliderLine.id = 'nav-slider-line';
+      sliderLine.setAttribute('aria-hidden', 'true');
+      desktopNav.appendChild(sliderLine);
     }
 
     if (mobileNavList) {
       mobileNavList.innerHTML = '';
-      CONFIG.navigation.forEach(function (item) {
+      CONFIG.navigation.forEach(function (item, idx) {
         var li = el('li');
-        var a = el('a', 'mobile-nav__link', item.label);
+        var a = el('a', 'mobile-nav__link' + (idx === 0 ? ' is-active' : ''), item.label);
         a.setAttribute('href', item.href);
         li.appendChild(a);
         mobileNavList.appendChild(li);
@@ -140,11 +146,7 @@
 
     if (footerNavList) {
       footerNavList.innerHTML = '';
-      var footerLinks = CONFIG.navigation.concat([
-        { label: 'Safety & Skill Roadmap', href: '#skills-safety' },
-        { label: 'RTO Guide, Road Signs & Quiz', href: '#rto-road-prep' }
-      ]);
-      footerLinks.forEach(function (item) {
+      CONFIG.navigation.forEach(function (item) {
         var li = el('li');
         var a = el('a', '', item.label);
         a.setAttribute('href', item.href);
@@ -175,8 +177,8 @@
   }
 
   function courseDetailsHref(courseId) {
-    if (courseId === 'two-wheeler') return '#two-wheeler-details';
-    if (courseId === 'four-wheeler') return '#four-wheeler-details';
+    if (courseId === 'two-wheeler') return '#two-wheeler';
+    if (courseId === 'four-wheeler') return '#four-wheeler';
     return '#confident-drive-details';
   }
 
@@ -217,7 +219,7 @@
 
       var actions = el('div', 'course-card__actions');
       var cta = el('a', 'btn btn--primary btn--sm', 'Request this course');
-      cta.setAttribute('href', '#booking-request');
+      cta.setAttribute('href', '#enquiry');
       cta.addEventListener('click', function () {
         var select = document.getElementById('course-interest');
         if (select) {
@@ -418,8 +420,16 @@
 
       button.addEventListener('click', function () {
         var expanded = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        panel.hidden = expanded;
+        container.querySelectorAll('.faq-trigger').forEach(function (otherBtn) {
+          otherBtn.setAttribute('aria-expanded', 'false');
+        });
+        container.querySelectorAll('.faq-panel').forEach(function (otherPanel) {
+          otherPanel.hidden = true;
+        });
+        if (!expanded) {
+          button.setAttribute('aria-expanded', 'true');
+          panel.hidden = false;
+        }
       });
 
       item.appendChild(button);
@@ -447,12 +457,46 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Header scroll state, active nav highlight & accessible mobile menu
+     4. Header scroll state, sliding active scrollspy & accessible mobile menu
      ------------------------------------------------------------------------ */
   function initHeaderAndMenu() {
     var header = document.getElementById('site-header');
     var toggle = document.getElementById('menu-toggle');
     var mobileNav = document.getElementById('mobile-nav');
+    var desktopNav = document.getElementById('desktop-nav');
+    var sliderLine = document.getElementById('nav-slider-line');
+    var navLinks = document.querySelectorAll('.nav-desktop .nav-link');
+    var mobileLinks = document.querySelectorAll('.mobile-nav__link');
+
+    /* Section ID to primary navigation href mapping */
+    var sectionToMenuMap = {
+      'home': '#home',
+      'women-welcome': '#home',
+      'courses': '#courses',
+      'two-wheeler': '#two-wheeler',
+      'four-wheeler': '#four-wheeler',
+      'confident-drive-details': '#four-wheeler',
+      'journey': '#journey',
+      'checklist': '#journey',
+      'road-signs': '#road-signs',
+      'rules-conditions': '#road-signs',
+      'reviews': '#reviews',
+      'batch': '#reviews',
+      'confidence-slider': '#reviews',
+      'faq': '#faq',
+      'faqs': '#faq',
+      'offers': '#faq',
+      'why-choose': '#faq',
+      'training-process': '#faq',
+      'skills-safety': '#faq',
+      'instructor': '#faq',
+      'enquiry': '#enquiry',
+      'contact': '#contact'
+    };
+
+    var currentActiveHref = '#home';
+    var isClickScrolling = false;
+    var clickScrollTimer = null;
 
     function setMenuOpen(open) {
       if (!toggle || !mobileNav) return;
@@ -483,6 +527,108 @@
       });
     }
 
+    /* Move the pink sliding line under the active desktop link */
+    function moveSlider(activeLink, immediate) {
+      if (!sliderLine || !desktopNav || !activeLink) return;
+      var navRect = desktopNav.getBoundingClientRect();
+      var linkRect = activeLink.getBoundingClientRect();
+
+      var offsetLeft = linkRect.left - navRect.left + desktopNav.scrollLeft;
+      var width = linkRect.width;
+
+      if (width <= 0) return;
+
+      if (immediate) {
+        sliderLine.style.transition = 'none';
+      } else {
+        sliderLine.style.transition =
+          'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), width 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease';
+      }
+
+      sliderLine.style.transform = 'translateX(' + Math.round(offsetLeft) + 'px)';
+      sliderLine.style.width = Math.round(width) + 'px';
+      sliderLine.style.opacity = '1';
+
+      if (immediate) {
+        void sliderLine.offsetWidth;
+        sliderLine.style.transition = '';
+      }
+    }
+
+    /* Set active section in desktop and mobile navigation */
+    function setActiveMenu(targetHref, immediate) {
+      if (!targetHref) return;
+      currentActiveHref = targetHref;
+
+      var activeDesktopLink = null;
+      navLinks.forEach(function (link) {
+        var match = link.getAttribute('href') === targetHref;
+        link.classList.toggle('is-active', match);
+        if (match) {
+          activeDesktopLink = link;
+        }
+      });
+
+      mobileLinks.forEach(function (link) {
+        var match = link.getAttribute('href') === targetHref;
+        link.classList.toggle('is-active', match);
+      });
+
+      if (activeDesktopLink) {
+        moveSlider(activeDesktopLink, immediate);
+      }
+    }
+
+    /* Smooth anchor navigation with sticky header offset & click-lock */
+    function handleAnchorClick(e) {
+      var link = e.target.closest('a');
+      if (!link) return;
+      var href = link.getAttribute('href');
+      if (!href || href.charAt(0) !== '#' || href.length <= 1) return;
+
+      var targetId = href.substring(1);
+      var targetElement = document.getElementById(targetId);
+      if (!targetElement) return;
+
+      e.preventDefault();
+      setMenuOpen(false);
+
+      var mappedHref = sectionToMenuMap[targetId] || href;
+      setActiveMenu(mappedHref);
+
+      isClickScrolling = true;
+      if (clickScrollTimer) clearTimeout(clickScrollTimer);
+      clickScrollTimer = setTimeout(function () {
+        isClickScrolling = false;
+        checkScrollBounds();
+      }, 950);
+
+      var headerHeight = header ? header.offsetHeight : 72;
+      var elemTop = targetElement.getBoundingClientRect().top + window.pageYOffset;
+      var offsetPosition = Math.max(0, elemTop - headerHeight - 8);
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+
+      if (history.pushState) {
+        history.pushState(null, '', href);
+      }
+    }
+
+    /* Bind click handlers to all anchor links on the page */
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (link) {
+        var href = link.getAttribute('href');
+        if (href && href !== '#' && href !== '#main-content') {
+          handleAnchorClick(e);
+        }
+      }
+    });
+
+    /* Header background state on scroll */
     window.addEventListener(
       'scroll',
       function () {
@@ -493,37 +639,90 @@
       { passive: true }
     );
 
-    /* Highlight active nav link as user scrolls */
-    var navLinks = document.querySelectorAll('.nav-desktop .nav-link');
-    var sectionIds = [
+    /* Section observation using IntersectionObserver crossing screen center */
+    var observedSectionIds = [
       'home',
-      'instructor',
+      'women-welcome',
       'courses',
-      'offers',
-      'two-wheeler-details',
-      'four-wheeler-details',
+      'two-wheeler',
+      'four-wheeler',
+      'confident-drive-details',
+      'journey',
+      'checklist',
+      'road-signs',
       'rules-conditions',
+      'reviews',
+      'batch',
+      'confidence-slider',
+      'faq',
       'faqs',
+      'offers',
+      'why-choose',
+      'training-process',
+      'skills-safety',
+      'instructor',
+      'enquiry',
       'contact'
     ];
-    if ('IntersectionObserver' in window && navLinks.length) {
+
+    if ('IntersectionObserver' in window) {
       var sectionObserver = new IntersectionObserver(
         function (entries) {
+          if (isClickScrolling) return;
+
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              var id = '#' + entry.target.id;
-              navLinks.forEach(function (link) {
-                link.classList.toggle('is-active', link.getAttribute('href') === id);
-              });
+              var id = entry.target.id;
+              var menuHref = sectionToMenuMap[id];
+              if (menuHref) {
+                setActiveMenu(menuHref);
+              }
             }
           });
         },
-        { rootMargin: '-30% 0px -60% 0px' }
+        { rootMargin: '-40% 0px -55% 0px' }
       );
 
-      sectionIds.forEach(function (id) {
-        var section = document.getElementById(id);
-        if (section) sectionObserver.observe(section);
+      observedSectionIds.forEach(function (id) {
+        var sec = document.getElementById(id);
+        if (sec) sectionObserver.observe(sec);
+      });
+    }
+
+    /* Top and bottom boundary checks */
+    function checkScrollBounds() {
+      if (isClickScrolling) return;
+
+      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      var windowHeight = window.innerHeight;
+      var docHeight = document.documentElement.scrollHeight;
+
+      if (scrollY < 80) {
+        setActiveMenu('#home');
+      } else if (windowHeight + scrollY >= docHeight - 70) {
+        setActiveMenu('#contact');
+      }
+    }
+
+    window.addEventListener('scroll', checkScrollBounds, { passive: true });
+
+    /* Window resize: keep active line accurately positioned */
+    window.addEventListener('resize', function () {
+      var activeLink = desktopNav ? desktopNav.querySelector('.nav-link.is-active') : null;
+      if (activeLink) {
+        moveSlider(activeLink, true);
+      }
+    });
+
+    /* Initial slider positioning after render and fonts ready */
+    requestAnimationFrame(function () {
+      setActiveMenu('#home', true);
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        var activeLink = desktopNav ? desktopNav.querySelector('.nav-link.is-active') : null;
+        if (activeLink) moveSlider(activeLink, true);
       });
     }
   }
@@ -639,9 +838,11 @@
       return String(raw || '').replace(/[\s\-()]/g, '');
     }
 
+    var isSubmitting = false;
+
     function isValidPhone(raw) {
       var cleaned = normalizePhone(raw);
-      return /^(?:\+?91|0)?[6-9]\d{9}$/.test(cleaned);
+      return /^[6-9]\d{9}$/.test(cleaned);
     }
 
     function validate() {
@@ -749,6 +950,9 @@
 
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
+      if (isSubmitting) {
+        return;
+      }
       if (statusBox) {
         statusBox.hidden = true;
       }
@@ -761,6 +965,7 @@
       formData.channel = 'email';
 
       var originalLabel = submitBtn.textContent;
+      isSubmitting = true;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
 
@@ -769,7 +974,7 @@
         showStatus(
           'success',
           'Enquiry Sent',
-          'Enquiry sent successfully. We will contact you soon.'
+          'Enquiry sent successfully, we will call you soon.'
         );
         form.reset();
       } catch (_err) {
@@ -779,6 +984,7 @@
           'Unable to send your email enquiry right now. Please try clicking "Send via WhatsApp" above or call Mrs. K. Kowsalya at 8248054355.'
         );
       } finally {
+        isSubmitting = false;
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
       }
@@ -918,7 +1124,7 @@
       }
       if (!phone) {
         fail('modal-phone', 'Please enter your phone or WhatsApp number.');
-      } else if (!/^(?:\+?91|0)?[6-9]\d{9}$/.test(cleanedPhone)) {
+      } else if (!/^[6-9]\d{9}$/.test(cleanedPhone)) {
         fail('modal-phone', 'Please enter a valid 10-digit Indian mobile number.');
       }
       if (!course) {
@@ -939,12 +1145,18 @@
     }
 
     function collectModalPayload() {
+      var modalCourseEl = document.getElementById('modal-course');
+      var modalCourseLabel =
+        modalCourseEl && modalCourseEl.selectedIndex > 0
+          ? modalCourseEl.options[modalCourseEl.selectedIndex].text
+          : modalCourseEl.value;
       return {
         channel: activeChannel,
         contactMethod: activeChannel === 'whatsapp' ? 'WhatsApp' : 'Email',
         fullName: (document.getElementById('modal-full-name').value || '').trim(),
         phone: (document.getElementById('modal-phone').value || '').replace(/[\s\-()]/g, ''),
-        course: document.getElementById('modal-course').value,
+        course: modalCourseEl.value,
+        courseLabel: modalCourseLabel,
         experience: document.getElementById('modal-experience').value,
         time: document.getElementById('modal-time').value,
         email: (document.getElementById('modal-email').value || '').trim(),
@@ -986,13 +1198,7 @@
       });
     });
 
-    /* Intercept WhatsApp triggers */
-    document.querySelectorAll('[data-whatsapp-link]').forEach(function (link) {
-      link.addEventListener('click', function (event) {
-        event.preventDefault();
-        openModal('whatsapp', link);
-      });
-    });
+    /* Direct WhatsApp links open https://wa.me/918248054355 directly without modal intercept */
 
     channelTabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
@@ -1052,7 +1258,7 @@
           if (readyBanner) readyBanner.classList.toggle('is-whatsapp', false);
           if (readyTitle) readyTitle.textContent = 'Email Enquiry Sent';
           if (readyText) {
-            readyText.textContent = 'Enquiry sent successfully. We will contact you soon.';
+            readyText.textContent = 'Enquiry sent successfully, we will call you soon.';
           }
 
           form.reset();
@@ -1062,7 +1268,7 @@
         } catch (_err) {
           if (statusEl) {
             statusEl.textContent =
-              'Could not send email enquiry right now. Please switch to "Send via WhatsApp" above or message us on WhatsApp.';
+              'Could not send email enquiry right now. Please try clicking "Send via WhatsApp" above or call Mrs. K. Kowsalya at 8248054355.';
           }
         } finally {
           if (submitBtn) {
@@ -1233,6 +1439,11 @@
       return { pkg: pkg, addOns: addOns };
     }
 
+    function parseFeeAmount(str) {
+      var digits = String(str || '').replace(/[^0-9]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
     function updateSummary() {
       var state = getSelectedState();
       pkgLabelEl.textContent = state.pkg.label;
@@ -1241,8 +1452,8 @@
         includesEl.textContent = state.pkg.includes;
       }
 
+      var showLic = Boolean(licenceCheck && licenceCheck.checked);
       if (licenceRow && licenceFeeEl) {
-        var showLic = Boolean(licenceCheck && licenceCheck.checked);
         licenceRow.hidden = !showLic;
         if (showLic) licenceFeeEl.textContent = state.pkg.licenceFee;
       }
@@ -1260,15 +1471,46 @@
           notesEl.innerHTML = '';
         }
       }
+
+      if (waBtn && waBtn.tagName === 'A') {
+        var baseAmount = parseFeeAmount(state.pkg.fee);
+        var licAmount = showLic ? parseFeeAmount(state.pkg.licenceFee) : 0;
+        var totalAmount = baseAmount + licAmount;
+        var isPerClass = /\/\s*class/i.test(state.pkg.fee);
+        var totalText = isPerClass
+          ? state.pkg.fee + (showLic ? ' + ' + state.pkg.licenceFee + ' (separate licence fee)' : '')
+          : 'Rs ' + totalAmount.toLocaleString('en-IN');
+        var waLines = [
+          'Hello Lady Wings, I checked the course plan estimator on your website:',
+          'Course / Days: ' + state.pkg.label,
+          'Package Fee: ' + state.pkg.fee
+        ];
+        if (showLic) {
+          waLines.push('Optional RTO Licence Assistance: ' + state.pkg.licenceFee);
+        }
+        waLines.push('Estimated Total Price: ' + totalText);
+        if (ownVehicleCheck && ownVehicleCheck.checked) {
+          waLines.push('Own vehicle practice option: Please confirm eligibility.');
+        }
+        waBtn.setAttribute('href', CONFIG.buildWhatsAppUrl(waLines.join('\n')));
+        waBtn.setAttribute('target', '_blank');
+        waBtn.setAttribute('rel', 'noopener noreferrer');
+      }
     }
 
     function openEnquiry(channel) {
       if (!enquiryModalApi || typeof enquiryModalApi.open !== 'function') return;
       var state = getSelectedState();
+      var showLic = Boolean(licenceCheck && licenceCheck.checked);
+      var baseAmount = parseFeeAmount(state.pkg.fee);
+      var licAmount = showLic ? parseFeeAmount(state.pkg.licenceFee) : 0;
       var lines = [
         'Selected package: ' + state.pkg.label + ' (' + state.pkg.fee + ')',
         'Plan scope: ' + state.pkg.includes
       ];
+      if (showLic) {
+        lines.push('Estimated Total: Rs ' + (baseAmount + licAmount).toLocaleString('en-IN'));
+      }
       if (state.addOns.length) {
         lines.push('Add-ons / questions: ' + state.addOns.join('; '));
       }
@@ -1282,7 +1524,7 @@
     [pkgSelect, licenceCheck, ownVehicleCheck].forEach(function (el) {
       if (el) el.addEventListener('change', updateSummary);
     });
-    if (waBtn) waBtn.addEventListener('click', function () { openEnquiry('whatsapp'); });
+    if (waBtn && waBtn.tagName !== 'A') waBtn.addEventListener('click', function () { openEnquiry('whatsapp'); });
     if (emailBtn) emailBtn.addEventListener('click', function () { openEnquiry('email'); });
 
     updateSummary();
@@ -1547,16 +1789,30 @@
         return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"/><rect x="13" y="27" width="38" height="10" rx="2" fill="#FFFFFF"/></svg>';
       case 'one-way':
         return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#DC2626" stroke-width="5"/><path d="M22 44V26h14m-5-5 6 5-6 5" fill="none" stroke="#1E1B2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="15" x2="49" y2="49" stroke="#DC2626" stroke-width="4.2" stroke-linecap="round"/></svg>';
+      case 'no-left-turn':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#DC2626" stroke-width="5"/><path d="M40 44V26H24m5-5-6 5 6 5" fill="none" stroke="#1E1B2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="15" x2="49" y2="49" stroke="#DC2626" stroke-width="4.2" stroke-linecap="round"/></svg>';
       case 'speed-limit':
         return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#DC2626" stroke-width="5"/><text x="32" y="40" text-anchor="middle" fill="#1E1B2E" font-family="Outfit, sans-serif" font-size="22" font-weight="700">40</text></svg>';
       case 'u-turn-ban':
         return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#DC2626" stroke-width="5"/><path d="M23 44V26a9 9 0 0 1 18 0v13m-4-4 4 5 4-5" fill="none" stroke="#1E1B2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="15" x2="49" y2="49" stroke="#DC2626" stroke-width="4.2" stroke-linecap="round"/></svg>';
+      case 'horn-prohibited':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#DC2626" stroke-width="5"/><path d="M18 30h9l12-8v20l-12-8h-9z" fill="#1E1B2E"/><path d="M43 27c2 3 2 7 0 10" fill="none" stroke="#1E1B2E" stroke-width="2.5" stroke-linecap="round"/><line x1="15" y1="15" x2="49" y2="49" stroke="#DC2626" stroke-width="4.2" stroke-linecap="round"/></svg>';
+      case 'no-parking':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#1D4ED8" stroke="#DC2626" stroke-width="5.5"/><line x1="15" y1="15" x2="49" y2="49" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/><line x1="49" y1="15" x2="15" y2="49" stroke="#DC2626" stroke-width="4.5" stroke-linecap="round"/></svg>';
       case 'school-ahead':
         return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 60,55 4,55" fill="#FFFFFF" stroke="#DC2626" stroke-width="5" stroke-linejoin="round"/><circle cx="27" cy="31" r="3" fill="#1E1B2E"/><circle cx="37" cy="33" r="2.6" fill="#1E1B2E"/><path d="M23 48v-8l4-4 4 4v8m5 0v-6l3-3 3 3v6" fill="none" stroke="#1E1B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       case 'pedestrian':
         return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 60,55 4,55" fill="#FFFFFF" stroke="#DC2626" stroke-width="5" stroke-linejoin="round"/><circle cx="33" cy="27" r="2.8" fill="#1E1B2E"/><path d="M32 31l-4 7m4-7l5 5m-5-5v9l-5 8m5-8l5 8" fill="none" stroke="#1E1B2E" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="50" x2="46" y2="50" stroke="#1E1B2E" stroke-width="2.4" stroke-dasharray="4 3"/></svg>';
       case 'narrow-road':
         return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 60,55 4,55" fill="#FFFFFF" stroke="#DC2626" stroke-width="5" stroke-linejoin="round"/><path d="M22 49l5-13V25M42 49l-5-13V25" fill="none" stroke="#1E1B2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      case 'slippery-road':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 60,55 4,55" fill="#FFFFFF" stroke="#DC2626" stroke-width="5" stroke-linejoin="round"/><path d="M22 36l3-7h14l3 7v5H22z" fill="#1E1B2E"/><path d="M24 44c-2 2 2 4-1 6M39 44c2 2-2 4 1 6" fill="none" stroke="#1E1B2E" stroke-width="2.2" stroke-linecap="round"/></svg>';
+      case 'steep-ascent':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 60,55 4,55" fill="#FFFFFF" stroke="#DC2626" stroke-width="5" stroke-linejoin="round"/><polygon points="15,49 48,49 48,30" fill="#1E1B2E"/><text x="27" y="45" fill="#1E1B2E" font-family="Outfit, sans-serif" font-size="8.5" font-weight="700">10%</text></svg>';
+      case 'hospital':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"/><path d="M21 17v30M43 17v30M21 32h22" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/></svg>';
+      case 'parking-lot':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"/><text x="32" y="44" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="34" font-weight="700">P</text></svg>';
       default:
         return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"/><rect x="14" y="14" width="36" height="36" rx="4" fill="#FFFFFF"/><path d="M32 21v22M21 32h22" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/></svg>';
     }
@@ -1609,7 +1865,7 @@
       btn.setAttribute('type', 'button');
       btn.addEventListener('click', function () {
         var timeSelect = document.getElementById('preferred-time');
-        var bookingSection = document.getElementById('booking-request');
+        var bookingSection = document.getElementById('enquiry');
         var nameInput = document.getElementById('full-name');
         if (timeSelect) {
           timeSelect.value = slot.selectValue;
@@ -1871,7 +2127,7 @@
      Scroll-Driven "Your Learning Journey" H-Track Animation
      -------------------------------------------------------------------------- */
   function initLearningJourney() {
-    var section = document.getElementById('learning-journey');
+    var section = document.getElementById('journey');
     var pathEl = document.getElementById('journey-car-path');
     var carEl = document.getElementById('journey-car');
     if (!section || !pathEl || !carEl || typeof pathEl.getTotalLength !== 'function') {
@@ -2016,6 +2272,546 @@
     updateJourney();
   }
 
+  /* ==========================================================================
+     8 Interactive Suite Sections Implementation
+     ========================================================================== */
+
+  /* 1. Traffic Signs Game */
+  function initTrafficSignsGame() {
+    var container = document.getElementById('signs-game-box');
+    if (!container) return;
+    var signs = (window.LADY_WINGS_CONFIG && window.LADY_WINGS_CONFIG.roadSigns) || [];
+    if (!signs.length) return;
+
+    var currentQ = 0;
+    var score = 0;
+    var answered = false;
+
+    function renderGame() {
+      if (currentQ >= Math.min(5, signs.length)) {
+        container.innerHTML =
+          '<div style="text-align:center; padding: 2rem;">' +
+          '<div style="font-size: 3rem; margin-bottom: 0.5rem;">🏆</div>' +
+          '<h3 style="font-family:var(--font-heading); font-size:1.5rem; color:var(--color-navy); margin-bottom:0.5rem;">Quiz Complete!</h3>' +
+          '<p style="font-size:1.1rem; color:var(--color-rose-text); font-weight:700; margin-bottom:1rem;">Your Score: ' + score + ' / ' + Math.min(5, signs.length) + '</p>' +
+          '<button type="button" class="btn btn--primary" id="signs-restart-btn">Play Again</button>' +
+          '</div>';
+        var restartBtn = document.getElementById('signs-restart-btn');
+        if (restartBtn) {
+          restartBtn.addEventListener('click', function () {
+            currentQ = 0;
+            score = 0;
+            renderGame();
+          });
+        }
+        return;
+      }
+
+      var item = signs[currentQ % signs.length];
+      var fakeOptions = [item.name];
+      while (fakeOptions.length < 3) {
+        var randSign = signs[Math.floor(Math.random() * signs.length)].name;
+        if (fakeOptions.indexOf(randSign) === -1) {
+          fakeOptions.push(randSign);
+        }
+      }
+      fakeOptions.sort(function () { return 0.5 - Math.random(); });
+
+      var progressPct = ((currentQ) / Math.min(5, signs.length)) * 100;
+
+      container.innerHTML =
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; font-family:var(--font-heading); font-size:0.875rem; font-weight:700; color:var(--color-rose-text);">' +
+        '<span>Question ' + (currentQ + 1) + ' of ' + Math.min(5, signs.length) + '</span>' +
+        '<span>Score: ' + score + '</span>' +
+        '</div>' +
+        '<div style="width:100%; height:6px; background:#F3D8EC; border-radius:999px; margin-bottom:1.5rem; overflow:hidden;">' +
+        '<span style="display:block; height:100%; width:' + progressPct + '%; background:var(--grad-primary); transition:width 300ms ease;"></span>' +
+        '</div>' +
+        '<div style="display:flex; flex-direction:column; align-items:center; gap:1.25rem;">' +
+        '<div style="width:96px; height:96px; border-radius:50%; background:#FFF; border:3px solid var(--color-rose); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-card); padding:0.75rem;">' +
+        roadSignSvg(item.id) +
+        '</div>' +
+        '<p style="font-size:0.95rem; color:var(--color-text-muted); text-align:center; max-width:44ch;">Identify this road sign correctly.</p>' +
+        '<div style="display:grid; grid-template-columns:1fr; gap:0.75rem; width:100%; max-width:420px;" id="signs-options-wrap"></div>' +
+        '</div>';
+
+      var optWrap = document.getElementById('signs-options-wrap');
+      answered = false;
+      fakeOptions.forEach(function (optText) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn--secondary btn--sm';
+        btn.setAttribute('data-option', optText);
+        btn.style.width = '100%';
+        btn.style.justifyContent = 'flex-start';
+        btn.style.paddingLeft = '1.25rem';
+        btn.textContent = optText;
+        btn.addEventListener('click', function () {
+          if (answered) return;
+          answered = true;
+          var allBtns = optWrap.querySelectorAll('button');
+          allBtns.forEach(function (b) { b.disabled = true; });
+          if (optText === item.name) {
+            btn.style.backgroundColor = '#ECFDF5';
+            btn.style.borderColor = '#A7F3D0';
+            btn.style.color = '#065F46';
+            btn.textContent = '✓ ' + optText;
+            score++;
+          } else {
+            btn.style.backgroundColor = '#FEF2F2';
+            btn.style.borderColor = '#FECACA';
+            btn.style.color = '#991B1B';
+            btn.textContent = '✕ ' + optText;
+            allBtns.forEach(function (b) {
+              if (b.getAttribute('data-option') === item.name) {
+                b.style.backgroundColor = '#ECFDF5';
+                b.style.borderColor = '#A7F3D0';
+                b.style.color = '#065F46';
+              }
+            });
+          }
+          var nextDiv = document.createElement('div');
+          nextDiv.style.marginTop = '1rem';
+          nextDiv.style.textAlign = 'center';
+          var nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'btn btn--primary';
+          nextBtn.textContent = currentQ + 1 < Math.min(5, signs.length) ? 'Next Sign →' : 'View Final Score 🏆';
+          nextBtn.addEventListener('click', function () {
+            currentQ++;
+            renderGame();
+          });
+          nextDiv.appendChild(nextBtn);
+          container.appendChild(nextDiv);
+        });
+        optWrap.appendChild(btn);
+      });
+    }
+    renderGame();
+  }
+
+  /* 2. Course Price Calculator */
+  function initCoursePriceCalculator() {
+    var box = document.getElementById('price-calculator-box');
+    if (!box) return;
+
+    box.innerHTML =
+      '<div style="display:grid; grid-template-columns:1fr; gap:1.5rem;">' +
+      '<div>' +
+      '<label class="field__label" style="margin-bottom:0.5rem; display:block;">Select Vehicle Type</label>' +
+      '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.6rem;" id="calc-vehicle-btns">' +
+      '<button type="button" class="btn btn--secondary" data-veh="tw" style="justify-content:center;">🛵 2-Wheeler</button>' +
+      '<button type="button" class="btn btn--secondary is-calc-active" data-veh="fw" style="justify-content:center;">🚗 4-Wheeler</button>' +
+      '<button type="button" class="btn btn--secondary" data-veh="both" style="justify-content:center;">⭐ Both</button>' +
+      '</div>' +
+      '</div>' +
+      '<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:1rem;">' +
+      '<div class="field">' +
+      '<label class="field__label">Duration / Package</label>' +
+      '<select class="field__input" id="calc-package-sel">' +
+      '<option value="2500">2-Wheeler — 5 Classes (Rs 2,500)</option>' +
+      '<option value="5000">2-Wheeler — 10 Classes (Rs 5,000)</option>' +
+      '<option value="8500">4-Wheeler — 10 Days (Rs 8,500)</option>' +
+      '<option value="10000" selected>4-Wheeler — 15 Days (Rs 10,000)</option>' +
+      '<option value="14250">4-Wheeler — 20 Days (Rs 14,250)</option>' +
+      '</select>' +
+      '</div>' +
+      '<div class="field">' +
+      '<label class="field__label">Optional RTO Licence Help</label>' +
+      '<select class="field__input" id="calc-llr-sel">' +
+      '<option value="0">No LLR / Licence Assistance</option>' +
+      '<option value="2000">Two-Wheeler LLR &amp; Licence (Rs 2,000)</option>' +
+      '<option value="2750">Four-Wheeler LLR &amp; Licence (Rs 2,750)</option>' +
+      '</select>' +
+      '</div>' +
+      '</div>' +
+      '<div style="padding:1.25rem; border-radius:var(--radius-lg); background:linear-gradient(135deg, #FFF5FA 0%, #FFE4F0 100%); border:1px solid var(--color-border-blush); display:flex; flex-direction:column; gap:0.75rem; text-align:center;">' +
+      '<span style="font-family:var(--font-heading); font-size:0.875rem; font-weight:700; color:var(--color-rose-text); text-transform:uppercase;">Estimated Total Price</span>' +
+      '<div style="font-family:var(--font-display); font-size:2.2rem; font-weight:700; color:var(--color-navy);" id="calc-total-display">Rs 10,000</div>' +
+      '<p style="font-size:0.85rem; color:var(--color-text-muted);" id="calc-desc-display">Includes 15-day practical training package coordinated with Lady Wings official rates.</p>' +
+      '<a href="https://wa.me/918248054355" class="btn btn--whatsapp" id="calc-whatsapp-btn" target="_blank" rel="noopener noreferrer">Send This Price on WhatsApp</a>' +
+      '</div>' +
+      '</div>';
+
+    var vehBtns = box.querySelectorAll('#calc-vehicle-btns button');
+    var pkgSel = box.querySelector('#calc-package-sel');
+    var llrSel = document.getElementById('calc-llr-sel');
+    var totalDisp = document.getElementById('calc-total-display');
+    var descDisp = document.getElementById('calc-desc-display');
+    var waBtn = document.getElementById('calc-whatsapp-btn');
+
+    function updateCalc() {
+      var base = parseInt(pkgSel.value, 10) || 10000;
+      var llr = parseInt(llrSel.value, 10) || 0;
+      var total = base + llr;
+      totalDisp.textContent = 'Rs ' + total.toLocaleString('en-IN');
+      var pkgText = pkgSel.options[pkgSel.selectedIndex].text;
+      var llrText = llrSel.selectedIndex > 0 ? ' + ' + llrSel.options[llrSel.selectedIndex].text : '';
+      descDisp.textContent = pkgText + llrText + '. Fees co-ordinated with Lady Wings official rates.';
+
+      var msg = 'Hello Lady Wings, I calculated my course plan on your website (' + pkgText + llrText + '). Estimated total: Rs ' + total.toLocaleString('en-IN') + '. Please help me book this slot.';
+      if (window.LADY_WINGS_CONFIG && typeof window.LADY_WINGS_CONFIG.buildWhatsAppUrl === 'function') {
+        waBtn.href = window.LADY_WINGS_CONFIG.buildWhatsAppUrl(msg);
+      }
+    }
+
+    vehBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        vehBtns.forEach(function (b) { b.classList.remove('is-calc-active'); b.style.background = 'var(--color-white)'; b.style.color = 'var(--color-navy)'; });
+        btn.classList.add('is-calc-active');
+        btn.style.background = 'var(--grad-primary)';
+        btn.style.color = 'var(--color-white)';
+        var v = btn.getAttribute('data-veh');
+        if (v === 'tw') {
+          pkgSel.value = '2500';
+          llrSel.value = '2000';
+        } else if (v === 'fw') {
+          pkgSel.value = '10000';
+          llrSel.value = '2750';
+        } else {
+          pkgSel.value = '14250';
+          llrSel.value = '2750';
+        }
+        updateCalc();
+      });
+    });
+
+    if (pkgSel) pkgSel.addEventListener('change', updateCalc);
+    if (llrSel) llrSel.addEventListener('change', updateCalc);
+    updateCalc();
+  }
+
+  /* 3. Licence Test Checklist (synced with full RTO vehicle & document list) */
+  function initLicenceTestChecklist() {
+    var box = document.getElementById('licence-checklist-box');
+    if (!box) return;
+
+    var source = Array.isArray(CONFIG.rtoChecklist) && CONFIG.rtoChecklist.length
+      ? CONFIG.rtoChecklist
+      : [
+          { title: 'Aadhaar Card / Age Proof (18+ years)', detail: '' },
+          { title: 'Passport-size photos & signature', detail: '' },
+          { title: 'Learner’s Licence (LLR) Approved', detail: '' },
+          { title: 'H Track Practice Completed', detail: '' },
+          { title: 'Reverse & Parking Practice Mastered', detail: '' },
+          { title: 'Real Road Driving Confidence', detail: '' },
+          { title: 'Compulsory Helmet for 2-Wheeler Test', detail: '' },
+          { title: 'Pollution Certificate (PUC) for Vehicle', detail: '' },
+          { title: 'Vehicle Insurance', detail: '' },
+          { title: 'Vehicle with Rearview Mirrors', detail: '' },
+          { title: 'Vehicle Not Over-Modified', detail: '' }
+        ];
+
+    box.innerHTML =
+      '<div class="checklist-widget">' +
+      '<div class="checklist-widget__head">' +
+      '<span class="checklist-widget__score" id="chk-score-label">0 / ' + source.length + ' Completed</span>' +
+      '<span class="checklist-widget__pct" id="chk-pct-label">0% Ready</span>' +
+      '</div>' +
+      '<div class="checklist-widget__bar">' +
+      '<span id="chk-bar-fill" class="checklist-widget__fill"></span>' +
+      '</div>' +
+      '<div class="checklist-widget__list" id="chk-items-list"></div>' +
+      '<div id="chk-celebration" class="checklist-widget__done" hidden>' +
+      'Congratulations! You are ready for the test. Contact Lady Wings to book your test slot.' +
+      '</div>' +
+      '</div>';
+
+    var listEl = document.getElementById('chk-items-list');
+    var barFill = document.getElementById('chk-bar-fill');
+    var scoreLbl = document.getElementById('chk-score-label');
+    var pctLbl = document.getElementById('chk-pct-label');
+    var celebEl = document.getElementById('chk-celebration');
+
+    source.forEach(function (item, idx) {
+      var label = el('label', 'est-check checklist-widget__item');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.setAttribute('data-chk-idx', String(idx));
+      var span = el('span', 'checklist-widget__copy');
+      span.appendChild(el('strong', '', item.title));
+      if (item.detail) {
+        span.appendChild(el('small', 'checklist-widget__detail', item.detail));
+      }
+      label.appendChild(cb);
+      label.appendChild(span);
+      listEl.appendChild(label);
+    });
+
+    var checkboxes = listEl.querySelectorAll('input[type="checkbox"]');
+    function updateChecklist() {
+      var checkedCount = 0;
+      checkboxes.forEach(function (cb) {
+        var row = cb.closest('.checklist-widget__item');
+        if (cb.checked) checkedCount++;
+        if (row) row.classList.toggle('is-checked', cb.checked);
+      });
+      var pct = Math.round((checkedCount / source.length) * 100);
+      barFill.style.width = pct + '%';
+      scoreLbl.textContent = checkedCount + ' / ' + source.length + ' Completed';
+      pctLbl.textContent = pct + '% Ready';
+      celebEl.hidden = pct !== 100;
+    }
+
+    checkboxes.forEach(function (cb) {
+      cb.addEventListener('change', updateChecklist);
+    });
+  }
+
+  /* 4. Success Stories */
+  function initSuccessStoriesCarousel() {
+    var box = document.getElementById('success-carousel-box');
+    if (!box) return;
+
+    var reviews = [
+      { name: 'Sridevi M.', course: 'Four-Wheeler 15 Days', text: 'Mrs. K. Kowsalya teaches with incredible patience. I was terrified of city traffic in Pollachi, but now I drive my family with complete confidence!' },
+      { name: 'Priya K.', course: 'Gearless Scooter Training', text: 'Never thought I could balance a scooter at 30+. Lady Wings made it so easy and friendly in a safe women-only environment.' },
+      { name: 'Divya R.', course: 'Refresher Confident Drive', text: 'Took 4 refresher classes to polish my parking and hill starts. The 1-on-1 attention on Kovai Road was just what I needed.' },
+      { name: 'Anitha V.', course: 'Four-Wheeler 20 Days', text: 'From zero knowledge of car pedals to clearing my Pollachi RTO test on the first attempt. Thank you Lady Wings!' }
+    ];
+
+    var currentIdx = 0;
+    var autoTimer = null;
+    var touchStartX = 0;
+    var touchEndX = 0;
+
+    function resetAutoSlide() {
+      if (autoTimer) window.clearInterval(autoTimer);
+      autoTimer = window.setInterval(function () {
+        currentIdx = (currentIdx + 1) % reviews.length;
+        renderReview();
+      }, 6000);
+    }
+
+    function renderReview() {
+      var r = reviews[currentIdx];
+      box.innerHTML =
+        '<div class="review-carousel">' +
+        '<div class="review-carousel__quote" aria-hidden="true">“</div>' +
+        '<p class="review-carousel__text">' + r.text + '</p>' +
+        '<div class="review-carousel__stars" aria-label="5 out of 5 stars">★★★★★</div>' +
+        '<div class="review-carousel__author">' +
+        '<div class="review-carousel__avatar" aria-hidden="true">' + r.name.charAt(0) + '</div>' +
+        '<div class="review-carousel__meta">' +
+        '<strong class="review-carousel__name">' + r.name + '</strong>' +
+        '<span class="review-carousel__course">' + r.course + '</span>' +
+        '</div>' +
+        '</div>' +
+        '<div class="review-carousel__dots" id="success-dots" role="tablist" aria-label="Select student review"></div>' +
+        '</div>';
+
+      var dotsWrap = document.getElementById('success-dots');
+      if (dotsWrap) {
+        reviews.forEach(function (_, i) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'review-dot' + (i === currentIdx ? ' is-active' : '');
+          dot.setAttribute('aria-label', 'Show review ' + (i + 1));
+          dot.setAttribute('aria-selected', i === currentIdx ? 'true' : 'false');
+          dot.addEventListener('click', function () {
+            currentIdx = i;
+            renderReview();
+            resetAutoSlide();
+          });
+          dotsWrap.appendChild(dot);
+        });
+      }
+    }
+
+    box.addEventListener('touchstart', function (e) {
+      if (e.changedTouches && e.changedTouches.length) {
+        touchStartX = e.changedTouches[0].screenX;
+      }
+    }, { passive: true });
+
+    box.addEventListener('touchend', function (e) {
+      if (e.changedTouches && e.changedTouches.length) {
+        touchEndX = e.changedTouches[0].screenX;
+        var diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) {
+            currentIdx = (currentIdx + 1) % reviews.length;
+          } else {
+            currentIdx = (currentIdx - 1 + reviews.length) % reviews.length;
+          }
+          renderReview();
+          resetAutoSlide();
+        }
+      }
+    }, { passive: true });
+
+    renderReview();
+    resetAutoSlide();
+  }
+
+  /* 5. Batch Time Selector */
+  function initBatchTimeSelector() {
+    var box = document.getElementById('batch-selector-box');
+    if (!box) return;
+
+    var batches = [
+      { title: 'Morning Batch', badge: 'AM', hours: '6:00 AM – 10:00 AM', desc: 'Ideal for working women, early risers, and peaceful low-traffic practice on Pollachi roads.' },
+      { title: 'Evening Batch', badge: 'PM', hours: '2:00 PM – 6:00 PM', desc: 'Convenient afternoon and evening slot for college students and flexible schedules.' }
+    ];
+
+    box.innerHTML = '';
+
+    batches.forEach(function (b, idx) {
+      var card = el('div', 'suite-card batch-card reveal' + (idx === 1 ? ' batch-card--orchid' : ''));
+      card.innerHTML =
+        '<div class="batch-card__head">' +
+        '<span class="batch-card__badge" aria-hidden="true">' + b.badge + '</span>' +
+        '<div>' +
+        '<h3 class="batch-card__title">' + b.title + '</h3>' +
+        '<span class="batch-card__hours">' + b.hours + '</span>' +
+        '</div>' +
+        '</div>' +
+        '<p class="batch-card__desc">' + b.desc + '</p>' +
+        '<button type="button" class="btn btn--secondary btn--sm batch-card__btn" data-select-batch="' + b.hours + '">Select This Batch</button>';
+
+      var selectBtn = card.querySelector('button');
+      selectBtn.addEventListener('click', function () {
+        var msgArea = document.getElementById('message-notes');
+        var timeSel = document.getElementById('preferred-time');
+        var bookingSec = document.getElementById('enquiry');
+        if (timeSel) {
+          var targetVal = idx === 0
+            ? 'Morning (6:00 AM – 10:00 AM)'
+            : 'Afternoon (2:00 PM – 6:00 PM)';
+          timeSel.value = targetVal;
+        }
+        if (msgArea) {
+          msgArea.value = 'Hello Lady Wings, I would like to book training in the ' + b.title + ' (' + b.hours + ').';
+        }
+        if (bookingSec) {
+          var headerEl = document.getElementById('site-header');
+          var headerH = headerEl ? headerEl.offsetHeight : 64;
+          var topY = bookingSec.getBoundingClientRect().top + window.pageYOffset - headerH - 8;
+          window.scrollTo({ top: Math.max(0, topY), behavior: 'smooth' });
+        }
+      });
+      box.appendChild(card);
+    });
+  }
+
+  /* 6. Before / After Confidence Comparison (Interactive draggable slider) */
+  function initConfidenceSlider() {
+    var box = document.getElementById('confidence-slider-box');
+    if (!box) return;
+
+    box.innerHTML =
+      '<div class="conf-wrap">' +
+      '<div class="conf-compare" id="conf-compare" role="group" aria-label="Before and after confidence slider">' +
+      '<div class="conf-compare__pane conf-compare__after">' +
+      '<span class="conf-card__label">Last Day · Driving with Freedom</span>' +
+      '<p class="conf-card__text">Calm control, smooth turns &amp; solo road confidence.</p>' +
+      '</div>' +
+      '<div class="conf-compare__pane conf-compare__before" id="conf-before-pane" style="clip-path: inset(0 50% 0 0);">' +
+      '<span class="conf-card__label">Day 1 · Nervous to Start</span>' +
+      '<p class="conf-card__text">Unsure of pedals, steering &amp; traffic anxiety.</p>' +
+      '</div>' +
+      '<div class="conf-compare__divider" id="conf-divider" style="left: 50%;" aria-hidden="true">' +
+      '<span class="conf-compare__handle">⇄</span>' +
+      '</div>' +
+      '<input type="range" min="0" max="100" value="50" class="conf-compare__range" id="conf-range" aria-label="Drag to compare Day 1 and Last Day confidence" />' +
+      '</div>' +
+      '<p class="conf-wrap__note">Drag the slider left or right to compare Day 1 hesitation with Last Day road confidence.</p>' +
+      '</div>';
+
+    var range = document.getElementById('conf-range');
+    var beforePane = document.getElementById('conf-before-pane');
+    var divider = document.getElementById('conf-divider');
+    var compareEl = document.getElementById('conf-compare');
+    if (!range || !beforePane || !divider || !compareEl) return;
+
+    function applyPercent(pct) {
+      var clamped = Math.max(0, Math.min(100, pct));
+      range.value = String(Math.round(clamped));
+      beforePane.style.clipPath = 'inset(0 ' + (100 - clamped).toFixed(1) + '% 0 0)';
+      divider.style.left = clamped.toFixed(1) + '%';
+    }
+
+    function updateFromClientX(clientX) {
+      var rect = compareEl.getBoundingClientRect();
+      if (!rect.width) return;
+      var pct = ((clientX - rect.left) / rect.width) * 100;
+      applyPercent(pct);
+    }
+
+    range.addEventListener('input', function () {
+      applyPercent(parseFloat(range.value) || 50);
+    });
+
+    var dragging = false;
+    compareEl.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      updateFromClientX(e.clientX);
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (dragging) updateFromClientX(e.clientX);
+    });
+    window.addEventListener('pointerup', function () {
+      dragging = false;
+    });
+    compareEl.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches.length) {
+        updateFromClientX(e.touches[0].clientX);
+      }
+    }, { passive: true });
+    compareEl.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches.length) {
+        updateFromClientX(e.touches[0].clientX);
+      }
+    }, { passive: true });
+  }
+
+  /* 8. FAQ Accordion (strictly one open at a time) */
+  function initFaqAccordion() {
+    var box = document.getElementById('faq-accordion-box');
+    if (!box) return;
+    var faqs = (window.LADY_WINGS_CONFIG && window.LADY_WINGS_CONFIG.faqs) || [];
+    if (!faqs.length) return;
+
+    box.innerHTML = '<div class="faq-list"></div>';
+    var listEl = box.querySelector('.faq-list');
+
+    faqs.forEach(function (f, idx) {
+      var item = document.createElement('div');
+      item.className = 'faq-item';
+
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'faq-trigger';
+      trigger.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
+      trigger.innerHTML = '<span>' + f.question + '</span><span style="font-size:1.2rem; font-weight:700; color:var(--color-rose); flex-shrink:0;">' + (idx === 0 ? '−' : '+') + '</span>';
+
+      var panel = document.createElement('div');
+      panel.className = 'faq-panel';
+      panel.hidden = idx !== 0;
+      panel.innerHTML = '<p style="margin:0; font-size:0.95rem; line-height:1.65; color:var(--color-text-muted);">' + f.answer + '</p>';
+
+      trigger.addEventListener('click', function () {
+        var isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        listEl.querySelectorAll('.faq-trigger').forEach(function (t) {
+          t.setAttribute('aria-expanded', 'false');
+          t.querySelector('span:last-child').textContent = '+';
+        });
+        listEl.querySelectorAll('.faq-panel').forEach(function (p) {
+          p.hidden = true;
+        });
+        if (!isOpen) {
+          trigger.setAttribute('aria-expanded', 'true');
+          trigger.querySelector('span:last-child').textContent = '−';
+          panel.hidden = false;
+        }
+      });
+
+      item.appendChild(trigger);
+      item.appendChild(panel);
+      listEl.appendChild(item);
+    });
+  }
+
   /* Initialize on DOM ready */
   document.addEventListener('DOMContentLoaded', function () {
     hydrateConfigBindings();
@@ -2039,5 +2835,14 @@
     var enquiryModalApi = initEmailModal();
     initPlanEstimator(enquiryModalApi);
     initCourseQuizModal(enquiryModalApi);
+
+    /* Initialize Interactive Suite Sections */
+    initTrafficSignsGame();
+    initCoursePriceCalculator();
+    initLicenceTestChecklist();
+    initSuccessStoriesCarousel();
+    initBatchTimeSelector();
+    initConfidenceSlider();
+    initFaqAccordion();
   });
 })();

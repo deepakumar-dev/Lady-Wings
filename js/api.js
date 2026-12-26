@@ -29,19 +29,25 @@
 
     var userEmail = typeof data.email === 'string' ? data.email.trim() : '';
 
+    var courseText = data.courseLabel || data.courseInterest || data.course || '';
+    var batchText = data.preferredTime || data.time || 'Flexible (6:00 AM - 6:00 PM)';
+
     var payload = {
       access_key: accessKey,
-      subject: 'New Enquiry - Lady Wings Website',
-      from_name: 'Lady Wings Website',
+      subject: 'New Enquiry - Lady Wings Driving School',
+      from_name: 'Lady Wings Driving School Website',
+      name: data.fullName || '',
       full_name: data.fullName || '',
       phone: data.phone || '',
       email: userEmail || 'Not provided',
       preferred_contact_method: data.contactMethod || 'Email',
-      course_interest: data.courseLabel || data.courseInterest || data.course || '',
+      course: courseText,
+      course_interest: courseText,
+      batch: batchText,
+      preferred_time: batchText,
       experience_level: data.experienceLevel || data.experience || 'Not specified',
       preferred_start_date: data.preferredStartDate || 'Not specified',
       preferred_days: data.preferredDays || 'Monday to Saturday (Flexible)',
-      preferred_time: data.preferredTime || data.time || 'Flexible (6:00 AM - 6:00 PM)',
       location_preference: data.locationPreference || 'Not specified',
       message: data.message || 'None',
       age_18_plus_confirmed: data.ageConfirmed ? 'Yes' : 'No',
@@ -82,7 +88,7 @@
       status: 'success',
       message:
         messages.success ||
-        'Enquiry sent successfully. We will contact you soon.',
+        'Enquiry sent successfully, we will call you soon.',
       data: responseBody
     };
   }
