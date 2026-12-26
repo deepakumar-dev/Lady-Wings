@@ -13,26 +13,32 @@
     return;
   }
 
-  /* Simple inline SVG line icons (no external icon libraries) */
+  /* Bespoke women-focused rounded SVG symbols */
   var ICONS = {
     check:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    lotus:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 3 4 5.8 4 8.5a4 4 0 1 1-8 0C8 8.8 9.5 6 12 3Z"/><path d="M5 12c2.2.4 3.8 1.5 5 3.3"/><path d="M19 12c-2.2.4-3.8 1.5-5 3.3"/><path d="M8 20h8"/></svg>',
+    heart:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-6.5-4.3-8.4-8.4A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 8.4 5.3c-1.9 4.1-8.4 8.4-8.4 8.4Z"/></svg>',
+    wheel:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v6.8"/><path d="M4.2 16.5 10 13.1"/><path d="M19.8 16.5 14 13.1"/></svg>',
     scooter:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M9 17.5h4.5l1.5-5h-3L10 9H8"/><path d="M14 7h2.5l1.5 10.5"/><path d="M12.5 7h4"/></svg>',
     car:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l1.8-5a2 2 0 0 1 1.9-1.3h6.6a2 2 0 0 1 1.9 1.3L19 14"/><rect x="3" y="13" width="18" height="5.5" rx="2"/><circle cx="7" cy="18.5" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/></svg>',
     compass:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 3 4 5.8 4 8.5a4 4 0 1 1-8 0C8 8.8 9.5 6 12 3Z"/><path d="M5 12c2.2.4 3.8 1.5 5 3.3"/><path d="M19 12c-2.2.4-3.8 1.5-5 3.3"/><path d="M8 20h8"/></svg>',
     user:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-6.5-4.3-8.4-8.4A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 8.4 5.3c-1.9 4.1-8.4 8.4-8.4 8.4Z"/></svg>',
     shield:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z"/><path d="m9.5 12.2 1.8 1.8 3.5-3.8"/></svg>',
     clock:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     file:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5"/></svg>',
     message:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10Z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10Z"/><path d="M9.5 10.5c0-.8.7-1.5 1.5-1.5.5 0 .9.3 1 .7.1-.4.5-.7 1-.7.8 0 1.5.7 1.5 1.5 0 1.3-2.5 2.7-2.5 2.7s-2.5-1.4-2.5-2.7Z"/></svg>',
     plus:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>'
   };
@@ -134,7 +140,11 @@
 
     if (footerNavList) {
       footerNavList.innerHTML = '';
-      CONFIG.navigation.forEach(function (item) {
+      var footerLinks = CONFIG.navigation.concat([
+        { label: 'Safety & Skill Roadmap', href: '#skills-safety' },
+        { label: 'RTO Guide, Road Signs & Quiz', href: '#rto-road-prep' }
+      ]);
+      footerLinks.forEach(function (item) {
         var li = el('li');
         var a = el('a', '', item.label);
         a.setAttribute('href', item.href);
@@ -152,11 +162,13 @@
     if (!container) return;
     container.innerHTML = '';
 
-    CONFIG.hero.trustPoints.forEach(function (point) {
+    var trustIcons = [ICONS.lotus, ICONS.heart, ICONS.shield, ICONS.wheel];
+
+    CONFIG.hero.trustPoints.forEach(function (point, idx) {
       var item = el('div', 'trust-item');
-      var iconWrap = el('span');
-      iconWrap.innerHTML = ICONS.check;
-      item.appendChild(iconWrap.firstChild);
+      var medallion = el('span', 'trust-item__medallion');
+      medallion.innerHTML = trustIcons[idx] || ICONS.check;
+      item.appendChild(medallion);
       item.appendChild(el('span', '', point));
       container.appendChild(item);
     });
@@ -487,6 +499,7 @@
       'home',
       'instructor',
       'courses',
+      'offers',
       'two-wheeler-details',
       'four-wheeler-details',
       'rules-conditions',
@@ -553,11 +566,47 @@
   /* ------------------------------------------------------------------------
      6. Enquiry & booking-request form validation and submission
      ------------------------------------------------------------------------ */
+  function buildEnquiryWhatsAppMessage(data) {
+    var lines = [
+      'New Enquiry - Lady Wings',
+      '',
+      'Full Name: ' + (data.fullName || ''),
+      'Phone / WhatsApp: ' + (data.phone || ''),
+      'Email: ' + (data.email || 'Not provided')
+    ];
+    if (data.contactMethod) {
+      lines.push('Preferred Contact Method: ' + data.contactMethod);
+    }
+    lines.push(
+      'Course Interest: ' + (data.courseLabel || data.courseInterest || data.course || ''),
+      'Experience Level: ' + (data.experienceLevel || data.experience || 'Not specified')
+    );
+    if (data.preferredStartDate) {
+      lines.push('Preferred Start Date: ' + data.preferredStartDate);
+    }
+    if (data.preferredDays) {
+      lines.push('Preferred Days: ' + data.preferredDays);
+    }
+    lines.push(
+      'Preferred Time Window: ' + (data.preferredTime || data.time || 'Flexible (6:00 AM - 6:00 PM)')
+    );
+    if (data.locationPreference) {
+      lines.push('Location Preference: ' + data.locationPreference);
+    }
+    lines.push(
+      'Message / Notes: ' + (data.message || 'None'),
+      'Confirmed 18+ Years: ' + (data.ageConfirmed ? 'Yes' : 'No'),
+      'Consent to Contact: ' + (data.consent ? 'Yes' : 'No')
+    );
+    return lines.join('\n');
+  }
+
   function initEnquiryForm() {
     var form = document.getElementById('enquiry-form');
     if (!form) return;
 
     var submitBtn = document.getElementById('form-submit-btn');
+    var whatsappBtn = document.getElementById('send-whatsapp-btn');
     var statusBox = document.getElementById('form-status');
 
     function setError(fieldId, message) {
@@ -576,99 +625,12 @@
       }
     }
 
-    function copyText(text, onDone) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          function () { onDone(true); },
-          function () { onDone(false); }
-        );
-      } else {
-        var temp = document.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        var ok = false;
-        try {
-          ok = document.execCommand('copy');
-        } catch (_e) {
-          ok = false;
-        }
-        document.body.removeChild(temp);
-        onDone(ok);
-      }
-    }
-
-    function showStatus(kind, title, message, showContactActions, extra) {
+    function showStatus(kind, title, message) {
       if (!statusBox) return;
       statusBox.className = 'form-status form-status--' + kind;
       statusBox.innerHTML = '';
       statusBox.appendChild(el('strong', 'form-status__title', title));
       statusBox.appendChild(el('span', '', message));
-
-      if (extra && extra.messageText) {
-        var preview = el('pre', 'message-preview', extra.messageText);
-        statusBox.appendChild(preview);
-      }
-
-      if (showContactActions || (extra && extra.actions)) {
-        var actions = el('div', 'form-status__actions');
-
-        if (extra && extra.gmailUrl) {
-          var gmailBtn = el('a', 'btn btn--primary btn--sm', 'Open in Gmail');
-          gmailBtn.setAttribute('href', extra.gmailUrl);
-          gmailBtn.setAttribute('target', '_blank');
-          gmailBtn.setAttribute('rel', 'noopener noreferrer');
-          actions.appendChild(gmailBtn);
-        }
-
-        if (extra && extra.mailtoUrl) {
-          var mailAppBtn = el('a', 'btn btn--secondary btn--sm', 'Open Mail App');
-          mailAppBtn.setAttribute('href', extra.mailtoUrl);
-          actions.appendChild(mailAppBtn);
-        }
-
-        if (extra && extra.waUrl) {
-          var waOpenBtn = el('a', 'btn btn--primary btn--sm', 'Open WhatsApp');
-          waOpenBtn.setAttribute('href', extra.waUrl);
-          waOpenBtn.setAttribute('target', '_blank');
-          waOpenBtn.setAttribute('rel', 'noopener noreferrer');
-          actions.appendChild(waOpenBtn);
-        }
-
-        if (extra && extra.messageText) {
-          var copyBtn = el('button', 'btn btn--ghost-navy btn--sm', 'Copy Message');
-          copyBtn.setAttribute('type', 'button');
-          copyBtn.addEventListener('click', function () {
-            copyText(extra.messageText, function (ok) {
-              copyBtn.textContent = ok ? 'Copied!' : 'Select & copy above';
-              window.setTimeout(function () {
-                copyBtn.textContent = 'Copy Message';
-              }, 2200);
-            });
-          });
-          actions.appendChild(copyBtn);
-        }
-
-        if (showContactActions) {
-          var waBtn = el('a', 'btn btn--primary btn--sm', 'Enquire on WhatsApp');
-          waBtn.setAttribute('href', CONFIG.buildWhatsAppUrl());
-          waBtn.setAttribute('target', '_blank');
-          waBtn.setAttribute('rel', 'noopener noreferrer');
-          actions.appendChild(waBtn);
-
-          var mailBtn = el('a', 'btn btn--secondary btn--sm', 'Open in Gmail');
-          mailBtn.setAttribute('href', CONFIG.buildGmailUrl());
-          mailBtn.setAttribute('target', '_blank');
-          mailBtn.setAttribute('rel', 'noopener noreferrer');
-          actions.appendChild(mailBtn);
-        }
-
-        statusBox.appendChild(actions);
-      }
-
       statusBox.hidden = false;
       statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -743,12 +705,14 @@
         courseSelect && courseSelect.selectedIndex > 0
           ? courseSelect.options[courseSelect.selectedIndex].text
           : courseSelect.value;
+      var contactMethod = document.getElementById('contact-method').value;
 
       return {
+        channel: String(contactMethod || 'whatsapp').toLowerCase(),
         fullName: (document.getElementById('full-name').value || '').trim(),
         phone: normalizePhone(document.getElementById('phone-number').value),
         email: (document.getElementById('email-address').value || '').trim(),
-        contactMethod: document.getElementById('contact-method').value,
+        contactMethod: contactMethod,
         courseInterest: courseSelect.value,
         courseLabel: courseLabel,
         experienceLevel: document.getElementById('experience-level').value,
@@ -757,89 +721,28 @@
         preferredTime: document.getElementById('preferred-time').value,
         locationPreference: (document.getElementById('location-pref').value || '').trim(),
         message: (document.getElementById('message-notes').value || '').trim(),
-        ageConfirmed18Plus: document.getElementById('age-confirm').checked,
-        consentToContact: document.getElementById('consent-confirm').checked
+        ageConfirmed: document.getElementById('age-confirm').checked,
+        consent: document.getElementById('consent-confirm').checked
       };
     }
 
-    function formatEnquiryMessage(data) {
-      var lines = [
-        'Hello Lady Wings, I would like to submit an enquiry / booking request:',
-        '',
-        'Full name: ' + data.fullName,
-        'Phone / WhatsApp: ' + data.phone
-      ];
-      if (data.email) lines.push('Email: ' + data.email);
-      lines.push('Preferred contact method: ' + data.contactMethod);
-      lines.push('Course interest: ' + (data.courseLabel || data.courseInterest));
-      lines.push('Experience level: ' + data.experienceLevel);
-      if (data.preferredStartDate) lines.push('Preferred start date: ' + data.preferredStartDate);
-      lines.push('Preferred days: ' + data.preferredDays);
-      lines.push('Preferred time window: ' + data.preferredTime);
-      if (data.locationPreference) lines.push('Location preference: ' + data.locationPreference);
-      if (data.message) lines.push('Notes: ' + data.message);
-      lines.push('');
-      lines.push('Confirmed 18+ years old: Yes');
-      lines.push('Consent to be contacted: Yes');
-      return lines.join('\n');
-    }
-
-    var sendWaBtn = document.getElementById('send-whatsapp-btn');
-    if (sendWaBtn) {
-      sendWaBtn.addEventListener('click', function (event) {
-        if (statusBox) statusBox.hidden = true;
+    if (whatsappBtn) {
+      whatsappBtn.addEventListener('click', function (event) {
+        if (statusBox) {
+          statusBox.hidden = true;
+        }
         if (!validate()) {
           event.preventDefault();
           return;
         }
-        var data = collectFormData();
-        var msg = formatEnquiryMessage(data);
-        var waUrl = CONFIG.buildWhatsAppUrl(msg);
-        sendWaBtn.setAttribute('href', waUrl);
-        showStatus(
-          'info',
-          'WhatsApp enquiry ready',
-          'If WhatsApp did not open automatically, use Open WhatsApp or Copy Message below. Your slot is not confirmed until Lady Wings contacts you.',
-          false,
-          {
-            actions: true,
-            waUrl: waUrl,
-            messageText: msg
-          }
-        );
-      });
-    }
 
-    var sendEmailBtn = document.getElementById('send-email-btn');
-    if (sendEmailBtn) {
-      sendEmailBtn.addEventListener('click', function (event) {
-        event.preventDefault();
-        if (statusBox) statusBox.hidden = true;
-        if (!validate()) {
-          return;
-        }
-        var data = collectFormData();
-        var subject =
-          'Driving Training Enquiry — ' +
-          (data.courseLabel || data.courseInterest) +
-          ' (' +
-          data.fullName +
-          ')';
-        var body = formatEnquiryMessage(data);
-        var mailtoUrl = CONFIG.buildEmailUrl(subject, body);
-        var gmailUrl = CONFIG.buildGmailUrl(subject, body);
-        sendEmailBtn.setAttribute('href', mailtoUrl);
+        var formData = collectFormData();
+        var waMessage = buildEnquiryWhatsAppMessage(formData);
+        whatsappBtn.setAttribute('href', CONFIG.buildWhatsAppUrl(waMessage));
         showStatus(
-          'info',
-          'Email enquiry ready for ' + CONFIG.email,
-          'Choose Open in Gmail (works in any browser), Open Mail App, or Copy Message below. Your slot is not confirmed until Lady Wings contacts you.',
-          false,
-          {
-            actions: true,
-            gmailUrl: gmailUrl,
-            mailtoUrl: mailtoUrl,
-            messageText: 'Subject: ' + subject + '\n\n' + body
-          }
+          'success',
+          'WhatsApp enquiry ready',
+          'Your formatted enquiry has been opened in WhatsApp. Please press Send there to reach Mrs. K. Kowsalya.'
         );
       });
     }
@@ -855,35 +758,25 @@
       }
 
       var formData = collectFormData();
+      formData.channel = 'email';
 
       var originalLabel = submitBtn.textContent;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting request...';
+      submitBtn.textContent = 'Sending...';
 
       try {
-        var result = await window.LadyWingsAPI.submitBooking(formData);
-        if (result.status === 'demo') {
-          showStatus(
-            'info',
-            'Send directly via WhatsApp or Email',
-            result.message,
-            true
-          );
-        } else {
-          showStatus(
-            'success',
-            'Request received (not a confirmed booking)',
-            result.message,
-            false
-          );
-          form.reset();
-        }
+        await window.LadyWingsAPI.submitBooking(formData);
+        showStatus(
+          'success',
+          'Enquiry Sent',
+          'Enquiry sent successfully. We will contact you soon.'
+        );
+        form.reset();
       } catch (_err) {
         showStatus(
           'error',
-          'Could not send request',
-          CONFIG.formMessages.errorGeneric,
-          true
+          'Could not send email enquiry',
+          'Unable to send your email enquiry right now. Please try clicking "Send via WhatsApp" above or call Mrs. K. Kowsalya at 8248054355.'
         );
       } finally {
         submitBtn.disabled = false;
@@ -908,29 +801,17 @@
 
     var form = document.getElementById('modal-enquiry-form');
     var submitBtn = document.getElementById('modal-submit-btn');
+    var waSubmitLink = document.getElementById('modal-whatsapp-submit');
 
     var readyStep = document.getElementById('modal-ready');
     var readyBanner = document.getElementById('modal-ready-banner');
     var readyTitle = document.getElementById('modal-ready-title');
     var readyText = document.getElementById('modal-ready-text');
-    var previewEl = document.getElementById('modal-message-preview');
-    var emailActions = document.getElementById('modal-email-actions');
-    var waActions = document.getElementById('modal-whatsapp-actions');
-    var gmailLink = document.getElementById('email-modal-gmail');
-    var mailtoLink = document.getElementById('email-modal-mailto');
-    var waOpenLink = document.getElementById('modal-whatsapp-open');
-    var copyMsgBtn = document.getElementById('modal-copy-msg-btn');
-    var editBtn = document.getElementById('modal-edit-btn');
+    var sendAnotherBtn = document.getElementById('modal-send-another-btn');
     var statusEl = document.getElementById('email-modal-status');
 
     var activeChannel = 'email';
     var lastTrigger = null;
-    var lastEmailText = '';
-    var lastWaText = '';
-
-    function currentPreparedText() {
-      return activeChannel === 'whatsapp' ? lastWaText : lastEmailText;
-    }
 
     function copyTextValue(text, onDone) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -972,8 +853,8 @@
       }
       if (descEl) {
         descEl.textContent = isWa
-          ? 'Answer a few quick questions below, then click send to open WhatsApp chat with all details filled in.'
-          : 'Answer a few quick questions below, then click send to open your email to Lady Wings with all details filled in.';
+          ? 'Fill in the details below and click Send via WhatsApp to message Mrs. K. Kowsalya.'
+          : 'Fill in the details below and click Send Email Enquiry to deliver directly to Mrs. K. Kowsalya.';
       }
       if (recipientRow) {
         recipientRow.classList.toggle('is-whatsapp', isWa);
@@ -987,27 +868,15 @@
         copyRecipientBtn.textContent = isWa ? 'Copy Number' : 'Copy Email';
       }
       if (submitBtn) {
-        submitBtn.textContent = isWa ? 'Send Enquiry to WhatsApp' : 'Send Enquiry to Email';
-        submitBtn.classList.toggle('btn--whatsapp', isWa);
-        submitBtn.classList.toggle('btn--primary', !isWa);
+        submitBtn.hidden = isWa;
+        if (!submitBtn.disabled) {
+          submitBtn.textContent = 'Send Email Enquiry';
+        }
+      }
+      if (waSubmitLink) {
+        waSubmitLink.hidden = !isWa;
       }
       if (statusEl) statusEl.textContent = '';
-
-      /* If already on the ready step, switch the action panel and preview to match */
-      if (readyStep && !readyStep.hidden && (lastEmailText || lastWaText)) {
-        if (previewEl) previewEl.textContent = currentPreparedText();
-        if (readyBanner) readyBanner.classList.toggle('is-whatsapp', isWa);
-        if (emailActions) emailActions.hidden = isWa;
-        if (waActions) waActions.hidden = !isWa;
-        if (readyTitle) {
-          readyTitle.textContent = isWa ? 'WhatsApp chat message ready' : 'Email enquiry ready';
-        }
-        if (readyText) {
-          readyText.textContent = isWa
-            ? 'Click Open WhatsApp Chat & Send below to open WhatsApp (+' + CONFIG.whatsappCountryCode + ' ' + CONFIG.whatsappNumber + ') with these details pre-filled.'
-            : 'Click Open in Gmail & Send or Open Mail App & Send below to deliver these details to ' + CONFIG.email + '.';
-        }
-      }
     }
 
     function setFieldError(id, msg) {
@@ -1069,41 +938,19 @@
       return valid;
     }
 
-    function buildModalPayload() {
-      var data = {
+    function collectModalPayload() {
+      return {
+        channel: activeChannel,
+        contactMethod: activeChannel === 'whatsapp' ? 'WhatsApp' : 'Email',
         fullName: (document.getElementById('modal-full-name').value || '').trim(),
         phone: (document.getElementById('modal-phone').value || '').replace(/[\s\-()]/g, ''),
         course: document.getElementById('modal-course').value,
         experience: document.getElementById('modal-experience').value,
         time: document.getElementById('modal-time').value,
         email: (document.getElementById('modal-email').value || '').trim(),
-        message: (document.getElementById('modal-message').value || '').trim()
-      };
-
-      var lines = [
-        'Hello Lady Wings, I would like to enquire about driving training:',
-        '',
-        'Full name: ' + data.fullName,
-        'Phone / WhatsApp: ' + data.phone
-      ];
-      if (data.email) lines.push('Email: ' + data.email);
-      lines.push('Course interest: ' + data.course);
-      lines.push('Experience level: ' + data.experience);
-      lines.push('Preferred available time: ' + data.time);
-      if (data.message) lines.push('Questions / notes: ' + data.message);
-      lines.push('');
-      lines.push('Confirmed 18+ years old: Yes');
-      lines.push('Consent to be contacted: Yes');
-
-      var body = lines.join('\n');
-      var subject = 'Driving Training Enquiry — ' + data.course + ' (' + data.fullName + ')';
-
-      return {
-        subject: subject,
-        body: body,
-        gmailUrl: CONFIG.buildGmailUrl(subject, body),
-        mailtoUrl: CONFIG.buildEmailUrl(subject, body),
-        waUrl: CONFIG.buildWhatsAppUrl(body)
+        message: (document.getElementById('modal-message').value || '').trim(),
+        ageConfirmed: document.getElementById('modal-age-confirm').checked,
+        consent: document.getElementById('modal-consent').checked
       };
     }
 
@@ -1157,48 +1004,77 @@
       elClose.addEventListener('click', closeModal);
     });
 
+    if (waSubmitLink) {
+      waSubmitLink.addEventListener('click', function (event) {
+        if (statusEl) statusEl.textContent = '';
+        if (!validateModalForm()) {
+          event.preventDefault();
+          return;
+        }
+
+        var payload = collectModalPayload();
+        var waMessage = buildEnquiryWhatsAppMessage(payload);
+        waSubmitLink.setAttribute('href', CONFIG.buildWhatsAppUrl(waMessage));
+
+        if (readyBanner) readyBanner.classList.toggle('is-whatsapp', true);
+        if (readyTitle) readyTitle.textContent = 'Opening WhatsApp';
+        if (readyText) {
+          readyText.textContent =
+            'Your enquiry details are pre-filled in WhatsApp. Please press Send there to reach Mrs. K. Kowsalya.';
+        }
+
+        form.reset();
+        form.hidden = true;
+        if (readyStep) readyStep.hidden = false;
+        if (sendAnotherBtn) sendAnotherBtn.focus();
+      });
+    }
+
     if (form) {
-      form.addEventListener('submit', function (event) {
+      form.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (statusEl) statusEl.textContent = '';
         if (!validateModalForm()) {
           return;
         }
 
-        var payload = buildModalPayload();
-        var isWa = activeChannel === 'whatsapp';
+        var payload = collectModalPayload();
+        payload.channel = 'email';
 
-        lastWaText = payload.body;
-        lastEmailText = 'To: ' + CONFIG.email + '\nSubject: ' + payload.subject + '\n\n' + payload.body;
-
-        if (gmailLink) gmailLink.setAttribute('href', payload.gmailUrl);
-        if (mailtoLink) mailtoLink.setAttribute('href', payload.mailtoUrl);
-        if (waOpenLink) waOpenLink.setAttribute('href', payload.waUrl);
-        if (previewEl) previewEl.textContent = currentPreparedText();
-
-        if (readyBanner) readyBanner.classList.toggle('is-whatsapp', isWa);
-        if (emailActions) emailActions.hidden = isWa;
-        if (waActions) waActions.hidden = !isWa;
-
-        if (readyTitle) {
-          readyTitle.textContent = isWa ? 'WhatsApp chat message ready' : 'Email enquiry ready';
-        }
-        if (readyText) {
-          readyText.textContent = isWa
-            ? 'Click Open WhatsApp Chat & Send below to open WhatsApp (+' + CONFIG.whatsappCountryCode + ' ' + CONFIG.whatsappNumber + ') with these details pre-filled.'
-            : 'Click Open in Gmail & Send or Open Mail App & Send below to send these details to ' + CONFIG.email + '.';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
         }
 
-        form.hidden = true;
-        if (readyStep) readyStep.hidden = false;
+        try {
+          await window.LadyWingsAPI.submitBooking(payload);
 
-        if (isWa && waOpenLink) waOpenLink.focus();
-        else if (!isWa && gmailLink) gmailLink.focus();
+          if (readyBanner) readyBanner.classList.toggle('is-whatsapp', false);
+          if (readyTitle) readyTitle.textContent = 'Email Enquiry Sent';
+          if (readyText) {
+            readyText.textContent = 'Enquiry sent successfully. We will contact you soon.';
+          }
+
+          form.reset();
+          form.hidden = true;
+          if (readyStep) readyStep.hidden = false;
+          if (sendAnotherBtn) sendAnotherBtn.focus();
+        } catch (_err) {
+          if (statusEl) {
+            statusEl.textContent =
+              'Could not send email enquiry right now. Please switch to "Send via WhatsApp" above or message us on WhatsApp.';
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Email Enquiry';
+          }
+        }
       });
     }
 
-    if (editBtn) {
-      editBtn.addEventListener('click', function () {
+    if (sendAnotherBtn) {
+      sendAnotherBtn.addEventListener('click', function () {
         showFormStep();
         var nameInput = document.getElementById('modal-full-name');
         if (nameInput) nameInput.focus();
@@ -1218,22 +1094,6 @@
           }
           window.setTimeout(function () {
             copyRecipientBtn.textContent = resetLabel;
-          }, 2200);
-        });
-      });
-    }
-
-    if (copyMsgBtn) {
-      copyMsgBtn.addEventListener('click', function () {
-        var textToCopy = currentPreparedText();
-        if (!textToCopy) return;
-        copyTextValue(textToCopy, function (ok) {
-          copyMsgBtn.textContent = ok ? 'Copied!' : 'Select & copy above';
-          if (statusEl) {
-            statusEl.textContent = ok ? 'Enquiry message copied to clipboard.' : 'Please select and copy the message above.';
-          }
-          window.setTimeout(function () {
-            copyMsgBtn.textContent = 'Copy Message';
           }, 2200);
         });
       });
@@ -1290,9 +1150,9 @@
     var pkgSelect = document.getElementById('est-package');
     var licenceCheck = document.getElementById('est-licence');
     var ownVehicleCheck = document.getElementById('est-own-vehicle');
-    var theorySimCheck = document.getElementById('est-theory-sim');
     var pkgLabelEl = document.getElementById('est-pkg-label');
     var pkgFeeEl = document.getElementById('est-pkg-fee');
+    var includesEl = document.getElementById('est-includes');
     var licenceRow = document.getElementById('est-licence-row');
     var licenceFeeEl = document.getElementById('est-licence-fee');
     var notesEl = document.getElementById('est-notes');
@@ -1306,6 +1166,7 @@
         label: 'Two-Wheeler — 5 Classes',
         fee: 'Rs 2,500',
         licenceFee: 'Rs 2,000',
+        includes: 'Includes Basics, Road Rules & Practical Riding = 5 classes total (1 hour/class)',
         courseOption: 'Two-Wheeler Training',
         experience: 'Complete beginner'
       },
@@ -1313,6 +1174,7 @@
         label: 'Two-Wheeler — 10 Classes',
         fee: 'Rs 5,000',
         licenceFee: 'Rs 2,000',
+        includes: 'Includes Basics, Balance, Road Rules & Traffic Riding = 10 classes total (1 hour/class)',
         courseOption: 'Two-Wheeler Training',
         experience: 'Complete beginner'
       },
@@ -1320,6 +1182,7 @@
         label: 'Four-Wheeler — 10 Days',
         fee: 'Rs 8,500',
         licenceFee: 'Rs 2,750',
+        includes: 'Includes Theory + Simulation + On-Road Practical = 10 days total (1 hour/day)',
         courseOption: 'Four-Wheeler Training',
         experience: 'Complete beginner'
       },
@@ -1327,6 +1190,7 @@
         label: 'Four-Wheeler — 15 Days',
         fee: 'Rs 10,000',
         licenceFee: 'Rs 2,750',
+        includes: 'Includes Theory + Simulation + On-Road Practical = 15 days total (1 hour/day)',
         courseOption: 'Four-Wheeler Training',
         experience: 'Complete beginner'
       },
@@ -1334,13 +1198,23 @@
         label: 'Four-Wheeler — 20 Days',
         fee: 'Rs 14,250',
         licenceFee: 'Rs 2,750',
+        includes: 'Includes Theory + Simulation + On-Road Practical = 20 days total (1 hour/day)',
         courseOption: 'Four-Wheeler Training',
         experience: 'Complete beginner'
       },
-      refresher: {
-        label: 'Refresher / Confident Drive',
-        fee: 'To be confirmed',
-        licenceFee: 'To be confirmed',
+      'refresher-2w': {
+        label: 'Two-Wheeler Refresher',
+        fee: 'Rs 500 / class',
+        licenceFee: 'Rs 2,000',
+        includes: 'Tailored 1-on-1 On-Road Confidence & Control Practice (Rs 500 per class)',
+        courseOption: 'Refresher / Confidence Course',
+        experience: 'Existing driver (refresher)'
+      },
+      'refresher-4w': {
+        label: 'Four-Wheeler Refresher',
+        fee: 'Rs 850 / class',
+        licenceFee: 'Rs 2,750',
+        includes: 'Tailored 1-on-1 Traffic, Steering & Parking Confidence Practice (Rs 850 per class)',
         courseOption: 'Refresher / Confidence Course',
         experience: 'Existing driver (refresher)'
       }
@@ -1356,9 +1230,6 @@
       if (ownVehicleCheck && ownVehicleCheck.checked) {
         addOns.push('Enquire about Own Vehicle practice option');
       }
-      if (theorySimCheck && theorySimCheck.checked) {
-        addOns.push('Ask about Theory & Simulation session schedule');
-      }
       return { pkg: pkg, addOns: addOns };
     }
 
@@ -1366,6 +1237,9 @@
       var state = getSelectedState();
       pkgLabelEl.textContent = state.pkg.label;
       pkgFeeEl.textContent = state.pkg.fee;
+      if (includesEl) {
+        includesEl.textContent = state.pkg.includes;
+      }
 
       if (licenceRow && licenceFeeEl) {
         var showLic = Boolean(licenceCheck && licenceCheck.checked);
@@ -1377,9 +1251,6 @@
         var extraNotes = [];
         if (ownVehicleCheck && ownVehicleCheck.checked) {
           extraNotes.push('Own vehicle practice option: confirm eligibility & schedule.');
-        }
-        if (theorySimCheck && theorySimCheck.checked) {
-          extraNotes.push('Theory & simulation classes: confirm availability & hours.');
         }
         if (extraNotes.length) {
           notesEl.innerHTML = '<ul>' + extraNotes.map(function (t) {
@@ -1395,7 +1266,8 @@
       if (!enquiryModalApi || typeof enquiryModalApi.open !== 'function') return;
       var state = getSelectedState();
       var lines = [
-        'Selected package: ' + state.pkg.label + ' (' + state.pkg.fee + ')'
+        'Selected package: ' + state.pkg.label + ' (' + state.pkg.fee + ')',
+        'Plan scope: ' + state.pkg.includes
       ];
       if (state.addOns.length) {
         lines.push('Add-ons / questions: ' + state.addOns.join('; '));
@@ -1407,7 +1279,7 @@
       });
     }
 
-    [pkgSelect, licenceCheck, ownVehicleCheck, theorySimCheck].forEach(function (el) {
+    [pkgSelect, licenceCheck, ownVehicleCheck].forEach(function (el) {
       if (el) el.addEventListener('change', updateSummary);
     });
     if (waBtn) waBtn.addEventListener('click', function () { openEnquiry('whatsapp'); });
@@ -1504,7 +1376,7 @@
           modalExperience: modalExperience,
           title: 'Refresher / Confidence Course',
           reason: 'Designed for women who already know the controls or basic driving and want calm, structured road practice to build everyday confidence around Pollachi.',
-          fees: 'Duration & course fee: To be confirmed by Lady Wings (please enquire for current batches).',
+          fees: 'Two-Wheeler Refresher: Rs 500 per class · Four-Wheeler Refresher: Rs 850 per class (individual sessions arranged by enquiry).',
           licenceFeeNote: 'Optional licence assistance is available separately if needed. Please contact Lady Wings to confirm current requirements and fees.'
         };
       }
@@ -1545,8 +1417,8 @@
         courseOption: 'Not sure yet',
         modalExperience: modalExperience,
         title: 'Two-Wheeler or Four-Wheeler Training',
-        reason: 'Since you are still deciding, compare our beginner scooter and car packages side by side—or chat with Mrs. Kowsalya to pick the best starting track for your routine.',
-        fees: 'Two-Wheeler: Rs 2,500 (5 classes) / Rs 5,000 (10 classes) · Four-Wheeler: Rs 8,500 (10 days) / Rs 10,000 (15 days) / Rs 14,250 (20 days). Licence assistance fees are listed separately.',
+        reason: 'Since you are still deciding, compare our beginner scooter and car packages side by side—or chat with Mrs. K. Kowsalya to pick the best starting track for your routine.',
+        fees: 'Two-Wheeler: Rs 2,500 (5 classes) / Rs 5,000 (10 classes) · Four-Wheeler: Rs 8,500 (10 days) / Rs 10,000 (15 days) / Rs 14,250 (20 days). Refresher: Rs 500/class (2W) or Rs 850/class (4W). Licence assistance fees are listed separately.',
         licenceFeeNote: 'Optional licence assistance fees (listed separately): Two-Wheeler Rs 2,000 · Four-Wheeler Rs 2,750.'
       };
     }
@@ -1664,15 +1536,500 @@
     }
   }
 
+  /* --------------------------------------------------------------------------
+     Driving School Features: Skill Roadmap, Time Slots, RTO Guide & Road Prep
+     -------------------------------------------------------------------------- */
+  function roadSignSvg(signId) {
+    switch (signId) {
+      case 'stop':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="20,4 44,4 60,20 60,44 44,60 20,60 4,44 4,20" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="14" font-weight="700" letter-spacing="0.5">STOP</text></svg>';
+      case 'no-entry':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"/><rect x="13" y="27" width="38" height="10" rx="2" fill="#FFFFFF"/></svg>';
+      case 'one-way':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#DC2626" stroke-width="5"/><path d="M22 44V26h14m-5-5 6 5-6 5" fill="none" stroke="#1E1B2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="15" x2="49" y2="49" stroke="#DC2626" stroke-width="4.2" stroke-linecap="round"/></svg>';
+      case 'speed-limit':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#DC2626" stroke-width="5"/><text x="32" y="40" text-anchor="middle" fill="#1E1B2E" font-family="Outfit, sans-serif" font-size="22" font-weight="700">40</text></svg>';
+      case 'u-turn-ban':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#DC2626" stroke-width="5"/><path d="M23 44V26a9 9 0 0 1 18 0v13m-4-4 4 5 4-5" fill="none" stroke="#1E1B2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15" y1="15" x2="49" y2="49" stroke="#DC2626" stroke-width="4.2" stroke-linecap="round"/></svg>';
+      case 'school-ahead':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 60,55 4,55" fill="#FFFFFF" stroke="#DC2626" stroke-width="5" stroke-linejoin="round"/><circle cx="27" cy="31" r="3" fill="#1E1B2E"/><circle cx="37" cy="33" r="2.6" fill="#1E1B2E"/><path d="M23 48v-8l4-4 4 4v8m5 0v-6l3-3 3 3v6" fill="none" stroke="#1E1B2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      case 'pedestrian':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 60,55 4,55" fill="#FFFFFF" stroke="#DC2626" stroke-width="5" stroke-linejoin="round"/><circle cx="33" cy="27" r="2.8" fill="#1E1B2E"/><path d="M32 31l-4 7m4-7l5 5m-5-5v9l-5 8m5-8l5 8" fill="none" stroke="#1E1B2E" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="50" x2="46" y2="50" stroke="#1E1B2E" stroke-width="2.4" stroke-dasharray="4 3"/></svg>';
+      case 'narrow-road':
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 60,55 4,55" fill="#FFFFFF" stroke="#DC2626" stroke-width="5" stroke-linejoin="round"/><path d="M22 49l5-13V25M42 49l-5-13V25" fill="none" stroke="#1E1B2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      default:
+        return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"/><rect x="14" y="14" width="36" height="36" rx="4" fill="#FFFFFF"/><path d="M32 21v22M21 32h22" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/></svg>';
+    }
+  }
+
+  function initSkillRoadmap() {
+    var grid = document.getElementById('skill-roadmap-grid');
+    var tabs = document.querySelectorAll('[data-roadmap-tab]');
+    if (!grid || !CONFIG.skillRoadmaps) return;
+
+    function render(key) {
+      var list = CONFIG.skillRoadmaps[key] || CONFIG.skillRoadmaps.twoWheeler;
+      grid.innerHTML = '';
+      list.forEach(function (item) {
+        var card = el('article', 'roadmap-card');
+        card.appendChild(el('span', 'roadmap-card__stage', item.stage));
+        card.appendChild(el('h4', 'roadmap-card__title', item.title));
+        card.appendChild(el('p', 'roadmap-card__detail', item.detail));
+        grid.appendChild(card);
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var key = tab.getAttribute('data-roadmap-tab') || 'twoWheeler';
+        tabs.forEach(function (other) {
+          var active = other === tab;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        render(key);
+      });
+    });
+
+    render('twoWheeler');
+  }
+
+  function initDailyTimeSlots() {
+    var grid = document.getElementById('time-slots-grid');
+    if (!grid || !Array.isArray(CONFIG.dailyTimeSlots)) return;
+
+    grid.innerHTML = '';
+    CONFIG.dailyTimeSlots.forEach(function (slot) {
+      var card = el('article', 'slot-card slot-card--' + (slot.accent || 'rose'));
+      card.appendChild(el('h4', 'slot-card__title', slot.title));
+      card.appendChild(el('p', 'slot-card__hours', slot.hours));
+      card.appendChild(el('p', 'slot-card__desc', slot.bestFor));
+
+      var btn = el('button', 'slot-card__btn', 'Choose This Slot');
+      btn.setAttribute('type', 'button');
+      btn.addEventListener('click', function () {
+        var timeSelect = document.getElementById('preferred-time');
+        var bookingSection = document.getElementById('booking-request');
+        var nameInput = document.getElementById('full-name');
+        if (timeSelect) {
+          timeSelect.value = slot.selectValue;
+        }
+        if (bookingSection) {
+          bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        window.setTimeout(function () {
+          if (nameInput) nameInput.focus();
+        }, 420);
+      });
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+  }
+
+  function initRtoGuideAndChecklist() {
+    var stagesGrid = document.getElementById('rto-stages-grid');
+    var checklistEl = document.getElementById('rto-checklist');
+    var progressEl = document.getElementById('rto-checklist-progress');
+    var resetBtn = document.getElementById('rto-checklist-reset');
+
+    if (stagesGrid && Array.isArray(CONFIG.rtoStages)) {
+      stagesGrid.innerHTML = '';
+      CONFIG.rtoStages.forEach(function (stage) {
+        var row = el('div', 'rto-stage');
+        row.appendChild(el('span', 'rto-stage__num', stage.step));
+        var copy = el('div');
+        copy.appendChild(el('h4', 'rto-stage__title', stage.title));
+        copy.appendChild(el('p', 'rto-stage__detail', stage.detail));
+        row.appendChild(copy);
+        stagesGrid.appendChild(row);
+      });
+    }
+
+    if (!checklistEl || !Array.isArray(CONFIG.rtoChecklist)) return;
+
+    var STORAGE_KEY = 'lw_rto_checklist_v1';
+    var checkedState = {};
+    try {
+      var saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) checkedState = JSON.parse(saved) || {};
+    } catch (_e) {
+      checkedState = {};
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+      } catch (_e) {
+        /* Ignore localStorage restrictions */
+      }
+    }
+
+    function updateProgress() {
+      if (!progressEl) return;
+      var total = CONFIG.rtoChecklist.length;
+      var done = CONFIG.rtoChecklist.filter(function (item) {
+        return Boolean(checkedState[item.id]);
+      }).length;
+      progressEl.textContent = done + ' / ' + total + ' ready';
+      progressEl.classList.toggle('is-complete', done === total);
+    }
+
+    function renderChecklist() {
+      checklistEl.innerHTML = '';
+      CONFIG.rtoChecklist.forEach(function (item) {
+        var label = el('label', 'rto-check-item');
+        var input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = Boolean(checkedState[item.id]);
+        input.addEventListener('change', function () {
+          checkedState[item.id] = input.checked;
+          label.classList.toggle('is-checked', input.checked);
+          saveState();
+          updateProgress();
+        });
+        label.classList.toggle('is-checked', input.checked);
+
+        var body = el('div', 'rto-check-item__body');
+        body.appendChild(el('strong', 'rto-check-item__title', item.title));
+        body.appendChild(el('span', 'rto-check-item__detail', item.detail));
+
+        label.appendChild(input);
+        label.appendChild(body);
+        checklistEl.appendChild(label);
+      });
+      updateProgress();
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        checkedState = {};
+        saveState();
+        renderChecklist();
+      });
+    }
+
+    renderChecklist();
+  }
+
+  function initRoadSignsAndMockQuiz() {
+    var prepTabs = document.querySelectorAll('[data-prep-tab]');
+    var signsPanel = document.getElementById('panel-road-signs');
+    var quizPanel = document.getElementById('panel-ll-quiz');
+
+    prepTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var mode = tab.getAttribute('data-prep-tab');
+        prepTabs.forEach(function (other) {
+          var active = other === tab;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (signsPanel) signsPanel.hidden = mode !== 'signs';
+        if (quizPanel) quizPanel.hidden = mode !== 'quiz';
+      });
+    });
+
+    /* Traffic signs grid + category filters */
+    var signsGrid = document.getElementById('road-signs-grid');
+    var filterBtns = document.querySelectorAll('[data-sign-filter]');
+    if (signsGrid && Array.isArray(CONFIG.roadSigns)) {
+      function renderSigns(category) {
+        signsGrid.innerHTML = '';
+        CONFIG.roadSigns
+          .filter(function (sign) {
+            return category === 'all' || sign.category === category;
+          })
+          .forEach(function (sign) {
+            var card = el('article', 'sign-card');
+            var symbol = el('div', 'sign-card__symbol');
+            symbol.innerHTML = roadSignSvg(sign.id);
+            card.appendChild(symbol);
+
+            var body = el('div', 'sign-card__body');
+            body.appendChild(el('span', 'sign-card__cat sign-card__cat--' + sign.category, sign.categoryLabel));
+            body.appendChild(el('h4', 'sign-card__title', sign.name));
+            body.appendChild(el('p', 'sign-card__meaning', sign.meaning));
+            card.appendChild(body);
+            signsGrid.appendChild(card);
+          });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-sign-filter') || 'all';
+          filterBtns.forEach(function (other) {
+            var active = other === btn;
+            other.classList.toggle('is-active', active);
+            other.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          renderSigns(cat);
+        });
+      });
+
+      renderSigns('all');
+    }
+
+    /* Interactive 5-question LL Mock Test */
+    var quizContainer = document.getElementById('ll-quiz-container');
+    if (!quizContainer || !Array.isArray(CONFIG.llMockQuiz) || !CONFIG.llMockQuiz.length) {
+      return;
+    }
+
+    var qIdx = 0;
+    var score = 0;
+    var selectedOption = null;
+
+    function renderQuizState() {
+      quizContainer.innerHTML = '';
+      var total = CONFIG.llMockQuiz.length;
+
+      if (qIdx >= total) {
+        var result = el('div', 'll-quiz-result');
+        result.appendChild(el('p', 'll-quiz-result__kicker', 'LL Practice Test Completed'));
+        result.appendChild(el('h4', 'll-quiz-result__score', 'Your Score: ' + score + ' / ' + total));
+        var msg = score >= 4
+          ? 'Great road-rules awareness! You are building strong familiarity for the Pollachi RTO computer test.'
+          : 'Good start! Review the Indian Road Signs tab above and retake anytime to sharpen your rules.';
+        result.appendChild(el('p', 'll-quiz-result__msg', msg));
+
+        var actions = el('div', 'll-quiz-result__actions');
+        var retake = el('button', 'btn btn--primary btn--sm', 'Retake Practice Test');
+        retake.type = 'button';
+        retake.addEventListener('click', function () {
+          qIdx = 0;
+          score = 0;
+          selectedOption = null;
+          renderQuizState();
+        });
+        actions.appendChild(retake);
+
+        var waHelp = el('a', 'btn btn--whatsapp btn--sm', 'Ask About LL Prep · 8248054355');
+        waHelp.href = CONFIG.buildWhatsAppUrl('Hello Lady Wings, I tried the LL practice quiz and would like to ask about Learner\'s Licence guidance.');
+        waHelp.target = '_blank';
+        waHelp.rel = 'noopener noreferrer';
+        actions.appendChild(waHelp);
+
+        result.appendChild(actions);
+        quizContainer.appendChild(result);
+        return;
+      }
+
+      var item = CONFIG.llMockQuiz[qIdx];
+      var header = el('div', 'll-quiz-head');
+      header.appendChild(el('span', 'll-quiz-head__step', 'Question ' + (qIdx + 1) + ' of ' + total));
+      header.appendChild(el('span', 'll-quiz-head__score', 'Score: ' + score + ' / ' + total));
+      quizContainer.appendChild(header);
+
+      quizContainer.appendChild(el('h4', 'll-quiz-question', item.question));
+
+      var optionsWrap = el('div', 'll-quiz-options');
+      item.options.forEach(function (optText, optIdx) {
+        var optBtn = el('button', 'll-quiz-option', optText);
+        optBtn.type = 'button';
+        if (selectedOption !== null) {
+          optBtn.disabled = true;
+          if (optIdx === item.answerIndex) {
+            optBtn.classList.add('is-correct');
+          } else if (optIdx === selectedOption) {
+            optBtn.classList.add('is-wrong');
+          }
+        }
+        optBtn.addEventListener('click', function () {
+          if (selectedOption !== null) return;
+          selectedOption = optIdx;
+          if (optIdx === item.answerIndex) {
+            score += 1;
+          }
+          renderQuizState();
+        });
+        optionsWrap.appendChild(optBtn);
+      });
+      quizContainer.appendChild(optionsWrap);
+
+      if (selectedOption !== null) {
+        var isRight = selectedOption === item.answerIndex;
+        var feedback = el('div', 'll-quiz-feedback ' + (isRight ? 'is-correct' : 'is-wrong'));
+        feedback.appendChild(el('strong', '', isRight ? 'Correct Answer — ' : 'Rule Tip — '));
+        feedback.appendChild(document.createTextNode(item.explanation));
+        quizContainer.appendChild(feedback);
+
+        var nextBtn = el('button', 'btn btn--primary btn--sm ll-quiz-next', qIdx + 1 < total ? 'Next Question' : 'View Final Score');
+        nextBtn.type = 'button';
+        nextBtn.addEventListener('click', function () {
+          qIdx += 1;
+          selectedOption = null;
+          renderQuizState();
+        });
+        quizContainer.appendChild(nextBtn);
+      }
+    }
+
+    renderQuizState();
+  }
+
+  /* --------------------------------------------------------------------------
+     Scroll-Driven "Your Learning Journey" H-Track Animation
+     -------------------------------------------------------------------------- */
+  function initLearningJourney() {
+    var section = document.getElementById('learning-journey');
+    var pathEl = document.getElementById('journey-car-path');
+    var carEl = document.getElementById('journey-car');
+    if (!section || !pathEl || !carEl || typeof pathEl.getTotalLength !== 'function') {
+      return;
+    }
+
+    var nodes = Array.prototype.slice.call(section.querySelectorAll('[data-journey-node]'));
+    var cards = Array.prototype.slice.call(section.querySelectorAll('[data-journey-card]'));
+    var currentNumEl = document.getElementById('journey-current-num');
+    var progressFillEl = document.getElementById('journey-progress-fill');
+
+    var totalLength = pathEl.getTotalLength();
+    if (!totalLength) return;
+
+    function findClosestLength(targetX, targetY, minLen, maxLen) {
+      var bestLen = minLen;
+      var bestDistSq = Infinity;
+      var step = 2;
+      for (var d = minLen; d <= maxLen; d += step) {
+        var pt = pathEl.getPointAtLength(d);
+        var dx = pt.x - targetX;
+        var dy = pt.y - targetY;
+        var distSq = dx * dx + dy * dy;
+        if (distSq < bestDistSq) {
+          bestDistSq = distSq;
+          bestLen = d;
+        }
+      }
+      return bestLen;
+    }
+
+    /* Sequential H-track checkpoints matching 1 -> 2 -> 3 -> 4 -> 5 -> 6 */
+    var len1 = 0;
+    var len2 = findClosestLength(255, 204, totalLength * 0.14, totalLength * 0.36);
+    var len3 = findClosestLength(255, 120, len2 + 20, totalLength * 0.50);
+    var len4 = findClosestLength(85, 36, totalLength * 0.64, totalLength * 0.84);
+    var len5 = findClosestLength(85, 120, len4 + 20, totalLength * 0.94);
+    var len6 = totalLength;
+    var stationLens = [len1, len2, len3, len4, len5, len6];
+
+    /* Equal scroll pacing per leg with settle margins at start & end */
+    var scrollStops = [0.04, 0.22, 0.40, 0.58, 0.76, 0.94];
+    var lastActiveIdx = -1;
+    var rafPending = false;
+
+    function getDistanceForProgress(p) {
+      if (p <= scrollStops[0]) return stationLens[0];
+      if (p >= scrollStops[scrollStops.length - 1]) return stationLens[stationLens.length - 1];
+
+      for (var i = 0; i < scrollStops.length - 1; i++) {
+        var s0 = scrollStops[i];
+        var s1 = scrollStops[i + 1];
+        if (p >= s0 && p <= s1) {
+          var localT = (p - s0) / (s1 - s0);
+          return stationLens[i] + localT * (stationLens[i + 1] - stationLens[i]);
+        }
+      }
+      return stationLens[0];
+    }
+
+    function getActiveStepIndex(p) {
+      if (p < 0.13) return 0;
+      if (p < 0.31) return 1;
+      if (p < 0.49) return 2;
+      if (p < 0.67) return 3;
+      if (p < 0.85) return 4;
+      return 5;
+    }
+
+    function updateJourney() {
+      rafPending = false;
+      var rect = section.getBoundingClientRect();
+      var scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+      var raw = -rect.top / scrollable;
+      var progress = Math.max(0, Math.min(1, raw));
+
+      var dist = getDistanceForProgress(progress);
+      var pt = pathEl.getPointAtLength(dist);
+      var pA = pathEl.getPointAtLength(Math.max(0, dist - 2.5));
+      var pB = pathEl.getPointAtLength(Math.min(totalLength, dist + 2.5));
+      var angleDeg = Math.atan2(pB.y - pA.y, pB.x - pA.x) * (180 / Math.PI);
+
+      carEl.setAttribute(
+        'transform',
+        'translate(' + pt.x.toFixed(2) + ', ' + pt.y.toFixed(2) + ') rotate(' + angleDeg.toFixed(1) + ')'
+      );
+
+      if (progressFillEl) {
+        var pct = 10 + progress * 90;
+        progressFillEl.style.width = pct.toFixed(1) + '%';
+      }
+
+      var activeIdx = getActiveStepIndex(progress);
+      if (activeIdx !== lastActiveIdx) {
+        lastActiveIdx = activeIdx;
+        if (currentNumEl) {
+          currentNumEl.textContent = String(activeIdx + 1);
+        }
+
+        nodes.forEach(function (node, idx) {
+          node.classList.toggle('is-active', idx === activeIdx);
+          node.classList.toggle('is-done', idx < activeIdx);
+        });
+
+        cards.forEach(function (card, idx) {
+          var isActive = idx === activeIdx;
+          card.classList.toggle('is-active', isActive);
+          card.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        });
+      }
+    }
+
+    function requestUpdate() {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(updateJourney);
+      }
+    }
+
+    function scrollToStep(idx) {
+      var rect = section.getBoundingClientRect();
+      var sectionTop = rect.top + window.scrollY;
+      var scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+      var targetY = sectionTop + scrollStops[idx] * scrollable;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+
+    nodes.forEach(function (node, idx) {
+      node.addEventListener('click', function () {
+        scrollToStep(idx);
+      });
+      node.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          scrollToStep(idx);
+        }
+      });
+    });
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    updateJourney();
+  }
+
   /* Initialize on DOM ready */
   document.addEventListener('DOMContentLoaded', function () {
     hydrateConfigBindings();
     renderNavigation();
     renderTrustStrip();
     renderCourses();
+    initLearningJourney();
     renderWhyChoose();
     renderTrainingSteps();
+    initSkillRoadmap();
+    initDailyTimeSlots();
     renderTrainingDetailsTabs();
+    initRtoGuideAndChecklist();
+    initRoadSignsAndMockQuiz();
     renderFees();
     renderFaqs();
     initHeaderAndMenu();

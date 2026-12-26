@@ -16,11 +16,17 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Free Google Fonts: Poppins (headings) and Inter (body) -->
+    <link
+      rel="icon"
+      type="image/jpeg"
+      href="/assets/aistudio/WhatsApp_Image_2026-12-26_at_11.08.27_AM_540751e3.jpeg"
+    />
+
+    <!-- Google Fonts: Playfair Display (editorial headings), Outfit (brand, nav & UI), Plus Jakarta Sans (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -30,28 +36,14 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Ambient full-page moving women-focused background (CSS-only, respects reduced motion) -->
+    <!-- Static attractive women-focused driving background with signature Lady Wings rose atmosphere -->
     <div class="page-ambient-bg" aria-hidden="true">
       <img
-        src="src/assets/images/pink_wings_backdrop_1798194102572.jpg"
+        src="src/assets/images/women_static_backdrop_1798266636629.jpg"
         alt=""
         referrerpolicy="no-referrer"
         class="page-ambient-bg__base"
       />
-      <div class="ambient-track">
-        <img
-          src="src/assets/images/women_driving_ribbon_1798194277880.jpg"
-          alt=""
-          referrerpolicy="no-referrer"
-          class="ambient-track__img"
-        />
-        <img
-          src="src/assets/images/women_driving_ribbon_1798194277880.jpg"
-          alt=""
-          referrerpolicy="no-referrer"
-          class="ambient-track__img"
-        />
-      </div>
       <div class="page-ambient-bg__scrim"></div>
     </div>
     <div class="floating-atmosphere" aria-hidden="true">
@@ -79,7 +71,13 @@
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a href="#home" class="brand-wordmark" aria-label="Lady Wings Home">
-          Lady <span>Wings</span>
+          <img
+            src="/assets/aistudio/WhatsApp_Image_2026-12-26_at_11.08.27_AM_540751e3.jpeg"
+            alt="Lady Wing's logo"
+            class="brand-logo"
+            referrerpolicy="no-referrer"
+          />
+          Lady <span class="brand-wordmark__accent">Wings</span>
         </a>
 
         <nav class="nav-desktop" id="desktop-nav" aria-label="Primary navigation">
@@ -130,6 +128,15 @@
     <main id="main-content">
       <!-- 2. Hero Section -->
       <section class="hero" id="home">
+        <div class="hero-bg" aria-hidden="true">
+          <img
+            src="src/assets/images/hero_pollachi_backdrop_1798268429738.jpg"
+            alt=""
+            referrerpolicy="no-referrer"
+            class="hero-bg__img"
+          />
+          <div class="hero-bg__overlay"></div>
+        </div>
         <div class="container">
           <div class="hero-grid">
             <div class="hero-content">
@@ -140,7 +147,7 @@
               </p>
 
               <h1 class="hero-title" data-config="hero.headline">
-                Learn to Ride. Learn to Drive. Move with Confidence.
+                Drive with Confidence. Fly with Freedom.
               </h1>
 
               <p class="hero-copy" data-config="hero.supportingCopy">
@@ -204,12 +211,12 @@
               </div>
             </div>
 
-            <!-- Static editorial hero photograph featuring owner Mrs. Kowsalya -->
+            <!-- Static editorial hero photograph featuring owner Mrs. K. Kowsalya -->
             <figure class="hero-showcase">
               <div class="hero-showcase__media">
                 <img
                   src="src/assets/images/hero_kowsalya_face_match_1798195274304.jpg"
-                  alt="Mrs. Kowsalya, owner and driving instructor at Lady Wings Pollachi, safely driving a car with both hands on the steering wheel along a palm-lined road in Tamil Nadu"
+                  alt="Mrs. K. Kowsalya, owner and driving instructor at Lady Wings Pollachi, safely driving a car with both hands on the steering wheel along a palm-lined road in Tamil Nadu"
                   class="hero-showcase__img"
                   referrerpolicy="no-referrer"
                 />
@@ -242,6 +249,84 @@
         </div>
       </section>
 
+      <!-- 2B. Women-Focused Home Welcome Strip -->
+      <section class="section section--women-welcome" id="women-welcome">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">For Women, By Women · Pollachi</span>
+            <h2 class="section-title">Built Around Every Woman&rsquo;s Everyday Freedom</h2>
+            <p class="section-subtitle">
+              Whether you are heading to college, commuting to work, managing
+              family routines, or sitting behind the wheel for the very first
+              time, Lady Wings gives you patient 1-on-1 female guidance at your pace.
+            </p>
+          </div>
+
+          <div class="women-audiences-grid">
+            <article class="audience-card audience-card--rose reveal">
+              <div class="audience-card__symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c2.5 3 4 5.8 4 8.5a4 4 0 1 1-8 0C8 8.8 9.5 6 12 3Z" />
+                  <path d="M5 12c2.2.4 3.8 1.5 5 3.3" />
+                  <path d="M19 12c-2.2.4-3.8 1.5-5 3.3" />
+                  <path d="M8 20h8" />
+                </svg>
+              </div>
+              <h3 class="audience-card__title">College Students &amp; Young Women</h3>
+              <p class="audience-card__desc">
+                Gain safe two-wheeler or car independence for campus, coaching
+                classes, and daily errands without depending on anyone for a lift.
+              </p>
+            </article>
+
+            <article class="audience-card audience-card--orchid reveal">
+              <div class="audience-card__symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21c4.5-2.2 7-5.9 7-10.4A7 7 0 0 0 5 10.6C5 15.1 7.5 18.8 12 21Z" />
+                  <path d="M12 7v6" />
+                  <path d="M9.5 10.5 12 13l2.5-2.5" />
+                </svg>
+              </div>
+              <h3 class="audience-card__title">Working Women &amp; Professionals</h3>
+              <p class="audience-card__desc">
+                Master smooth traffic control, turning judgment, and confident
+                parking for calm, stress-free morning and evening commutes.
+              </p>
+            </article>
+
+            <article class="audience-card audience-card--peach reveal">
+              <div class="audience-card__symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20.5s-6.5-4.3-8.4-8.4A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 8.4 5.3c-1.9 4.1-8.4 8.4-8.4 8.4Z" />
+                </svg>
+              </div>
+              <h3 class="audience-card__title">Homemakers &amp; Married Women</h3>
+              <p class="audience-card__desc">
+                Step into everyday freedom for school drops, grocery trips,
+                family visits, and personal errands with unhurried 1-on-1 support.
+              </p>
+            </article>
+
+            <article class="audience-card audience-card--teal reveal">
+              <div class="audience-card__symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="2.2" />
+                  <path d="M12 3v6.8" />
+                  <path d="M4.2 16.5 10 13.1" />
+                  <path d="M19.8 16.5 14 13.1" />
+                </svg>
+              </div>
+              <h3 class="audience-card__title">First-Time &amp; Nervous Learners</h3>
+              <p class="audience-card__desc">
+                No prior cycling or driving experience required. Start calmly from
+                zero balance or controls in a reassuring women-only space.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- 3. Course Cards (with 3-Pillar Method, Filter Tabs & Support Add-Ons) -->
       <section class="section" id="courses">
         <div class="container">
@@ -261,9 +346,9 @@
               <h3 class="pillar-card__title">Theory Classes</h3>
               <p class="pillar-card__text">
                 Road signs, traffic rules, and safe riding or driving habits
-                <span class="status-note">sample, to be confirmed</span>.
+                covered cleanly at the start.
               </p>
-              <p class="pillar-card__meta">Schedule to be confirmed by Lady Wings.</p>
+              <p class="pillar-card__meta">Included within your chosen 10, 15, or 20-day plan total.</p>
             </article>
             <article class="pillar-card pillar-card--sim">
               <span class="pillar-card__num">02</span>
@@ -272,16 +357,16 @@
                 Guided practice to get comfortable with basic controls and
                 steering before busy roads.
               </p>
-              <p class="pillar-card__meta">Availability to be confirmed by Lady Wings.</p>
+              <p class="pillar-card__meta">Included within your chosen 10, 15, or 20-day plan total.</p>
             </article>
             <article class="pillar-card pillar-card--road">
               <span class="pillar-card__num">03</span>
               <h3 class="pillar-card__title">Practical On-Road Sessions</h3>
               <p class="pillar-card__text">
                 Individual one-hour hands-on sessions in and around Pollachi,
-                progressing step by step as you gain confidence.
+                completing the rest of your chosen days as you gain confidence.
               </p>
-              <p class="pillar-card__meta">Road practice depends on the lesson and location.</p>
+              <p class="pillar-card__meta">Theory + Simulation + Road = 10, 15, or 20 days total.</p>
             </article>
           </div>
 
@@ -291,8 +376,7 @@
               <div>
                 <h3 class="curriculum-panel__title">Inside the Curriculum</h3>
                 <p class="curriculum-panel__note">
-                  Explore what each learning stage covers
-                  <span class="status-note">sample syllabus, exact split to be confirmed by Lady Wings</span>.
+                  Every 10-day, 15-day, or 20-day car plan includes Theory, Simulation, and On-Road Practical combined within that exact total number of days.
                 </p>
               </div>
               <div class="curriculum-tabs" role="tablist" aria-label="Curriculum stages">
@@ -346,7 +430,7 @@
                 <li><strong>Control Familiarity:</strong> Calm virtual practice for steering turns, braking feel, and indicator usage before traffic.</li>
                 <li><strong>Clutch &amp; Gear Coordination:</strong> Step-by-step practice coordinating pedals and gears without road pressure.</li>
                 <li><strong>Hazard Judgement:</strong> Building awareness of pedestrians, intersections, and safe stopping distances.</li>
-                <li><strong>Availability Note:</strong> Simulator session format and schedule <span class="status-note">to be confirmed by Lady Wings</span>.</li>
+                <li><strong>All-Inclusive Plan Days:</strong> Included inside your chosen 10, 15, or 20-day total alongside Theory &amp; On-Road Practical (no extra days added).</li>
               </ul>
             </div>
 
@@ -408,14 +492,14 @@
                   <tr>
                     <th scope="row">Duration / Options</th>
                     <td>5 classes or 10 classes (1 hour per session)</td>
-                    <td>10 days, 15 days, or 20 days (1 hour per session)</td>
-                    <td><span class="status-note">To be confirmed by Lady Wings</span></td>
+                    <td>10 days, 15 days, or 20 days total (includes Theory + Simulation + Road combined; 1 hr/day)</td>
+                    <td>Flexible individual refresher classes</td>
                   </tr>
                   <tr>
                     <th scope="row">Training Fee</th>
                     <td><strong>Rs 2,500</strong> (5-class)<br /><strong>Rs 5,000</strong> (10-class)</td>
                     <td><strong>Rs 8,500</strong> (10-day)<br /><strong>Rs 10,000</strong> (15-day)<br /><strong>Rs 14,250</strong> (20-day)</td>
-                    <td><span class="status-note">Fee to be confirmed</span></td>
+                    <td><strong>Rs 500 / class</strong> (2-Wheeler)<br /><strong>Rs 850 / class</strong> (4-Wheeler)</td>
                   </tr>
                   <tr>
                     <th scope="row">Optional Licence Assistance</th>
@@ -468,7 +552,8 @@
                     <option value="fw-10">Four-Wheeler — 10 Days (Rs 8,500)</option>
                     <option value="fw-15" selected>Four-Wheeler — 15 Days (Rs 10,000)</option>
                     <option value="fw-20">Four-Wheeler — 20 Days (Rs 14,250)</option>
-                    <option value="refresher">Refresher / Confident Drive (Fee to be confirmed)</option>
+                    <option value="refresher-2w">Two-Wheeler Refresher (Rs 500 / class)</option>
+                    <option value="refresher-4w">Four-Wheeler Refresher (Rs 850 / class)</option>
                   </select>
                 </label>
 
@@ -486,12 +571,9 @@
                       <strong>Own Vehicle Practice</strong> (ask about eligibility &amp; schedule)
                     </span>
                   </label>
-                  <label class="est-check">
-                    <input type="checkbox" id="est-theory-sim" />
-                    <span>
-                      <strong>Ask About Theory &amp; Simulation Sessions</strong> (schedule to be confirmed)
-                    </span>
-                  </label>
+                  <p class="estimator-included-note">
+                    <strong>Note:</strong> Choosing a 10, 15, or 20-day car plan covers Theory + Simulation + On-Road Practice combined within that exact total number of days.
+                  </p>
                 </div>
               </div>
 
@@ -500,6 +582,9 @@
                 <div class="estimator-summary__row">
                   <span id="est-pkg-label">Four-Wheeler — 15 Days</span>
                   <strong id="est-pkg-fee">Rs 10,000</strong>
+                </div>
+                <div class="estimator-summary__includes" id="est-includes">
+                  Includes Theory + Simulation + On-Road Practical = 15 days total (1 hour/day)
                 </div>
                 <div class="estimator-summary__row" id="est-licence-row" hidden>
                   <span>Optional Licence Assistance <em>(separate fee)</em></span>
@@ -558,51 +643,460 @@
         </div>
       </section>
 
-      <!-- Continuous Moving Women's Driving Gallery Strip -->
+      <!-- 3B. Your Learning Journey (Scroll-Driven Sticky H-Track) -->
+      <section class="journey-section" id="learning-journey" aria-labelledby="journey-heading">
+        <div class="journey-sticky">
+          <!-- Soft corner floral motifs in Lady Wings pink & purple -->
+          <svg class="journey-flower journey-flower--tl" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="26" cy="24" r="12" fill="#F8BBD0" opacity="0.65" />
+            <circle cx="40" cy="18" r="10" fill="#E1BEE7" opacity="0.65" />
+            <circle cx="18" cy="38" r="10" fill="#FCE4EC" opacity="0.75" />
+            <circle cx="29" cy="28" r="5" fill="#E91E73" opacity="0.55" />
+          </svg>
+          <svg class="journey-flower journey-flower--tr" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="54" cy="24" r="12" fill="#E1BEE7" opacity="0.65" />
+            <circle cx="40" cy="18" r="10" fill="#F8BBD0" opacity="0.65" />
+            <circle cx="62" cy="38" r="10" fill="#FCE4EC" opacity="0.75" />
+            <circle cx="51" cy="28" r="5" fill="#9C27B0" opacity="0.5" />
+          </svg>
+          <svg class="journey-flower journey-flower--bl" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="26" cy="56" r="12" fill="#E1BEE7" opacity="0.6" />
+            <circle cx="40" cy="62" r="10" fill="#F8BBD0" opacity="0.6" />
+            <circle cx="18" cy="42" r="10" fill="#FCE4EC" opacity="0.75" />
+            <circle cx="29" cy="52" r="5" fill="#9C27B0" opacity="0.45" />
+          </svg>
+          <svg class="journey-flower journey-flower--br" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="54" cy="56" r="12" fill="#F8BBD0" opacity="0.6" />
+            <circle cx="40" cy="62" r="10" fill="#E1BEE7" opacity="0.6" />
+            <circle cx="62" cy="42" r="10" fill="#FCE4EC" opacity="0.75" />
+            <circle cx="51" cy="52" r="5" fill="#E91E73" opacity="0.5" />
+          </svg>
+
+          <div class="container journey-inner">
+            <header class="journey-header">
+              <span class="journey-kicker">Step-by-Step H-Track Progress</span>
+              <h2 class="journey-title" id="journey-heading">Your Learning Journey</h2>
+              <p class="journey-scroll-cue">
+                Step <strong id="journey-current-num">1</strong> of 6 &middot; Scroll down to drive the H track
+              </p>
+            </header>
+
+            <div class="journey-stage">
+              <div class="journey-track-wrap">
+                <svg
+                  class="journey-svg"
+                  id="journey-svg"
+                  viewBox="0 0 340 240"
+                  role="img"
+                  aria-label="H-shaped driving track from step 1 to step 6"
+                >
+                  <!-- Soft pink outer shoulder glow -->
+                  <g fill="none" stroke="#F4B6D2" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 85 36 L 85 204" />
+                    <path d="M 255 36 L 255 204" />
+                    <path d="M 85 120 L 255 120" />
+                  </g>
+
+                  <!-- Deep plum-purple H road (Lady Wings palette, rounded ends) -->
+                  <g fill="none" stroke="#4A123E" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 85 36 L 85 204" />
+                    <path d="M 255 36 L 255 204" />
+                    <path d="M 85 120 L 255 120" />
+                  </g>
+
+                  <!-- Crisp white dashed centre line -->
+                  <g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 7" opacity="0.92">
+                    <path d="M 85 36 L 85 204" />
+                    <path d="M 255 36 L 255 204" />
+                    <path d="M 85 120 L 255 120" />
+                  </g>
+
+                  <!-- Exact motion path along H track (1 -> 2 -> 3 -> 4 -> 5 -> 6) -->
+                  <path
+                    id="journey-car-path"
+                    d="M 255 36 L 257 196 A 2 8 0 0 1 253 196 L 253 134 Q 253 120 239 120 L 99 120 Q 85 120 85 106 L 83 44 A 2 8 0 0 1 87 44 L 85 204"
+                    fill="none"
+                    stroke="none"
+                  />
+
+                  <!-- 6 Numbered Station Circles on the H road -->
+                  <g class="journey-nodes">
+                    <!-- 1: Top Right -->
+                    <g class="journey-node is-active" data-journey-node="0" tabindex="0" role="button" aria-label="Step 1: Enquiry &amp; Admission">
+                      <circle class="journey-node__halo" cx="278" cy="36" r="19" />
+                      <circle class="journey-node__circle" cx="278" cy="36" r="14.5" />
+                      <text class="journey-node__num" x="278" y="36">1</text>
+                    </g>
+                    <!-- 2: Bottom Right -->
+                    <g class="journey-node" data-journey-node="1" tabindex="0" role="button" aria-label="Step 2: Theory &amp; Road Rules">
+                      <circle class="journey-node__halo" cx="278" cy="204" r="19" />
+                      <circle class="journey-node__circle" cx="278" cy="204" r="14.5" />
+                      <text class="journey-node__num" x="278" y="204">2</text>
+                    </g>
+                    <!-- 3: Middle Right -->
+                    <g class="journey-node" data-journey-node="2" tabindex="0" role="button" aria-label="Step 3: Vehicle Basics &amp; Controls">
+                      <circle class="journey-node__halo" cx="278" cy="120" r="19" />
+                      <circle class="journey-node__circle" cx="278" cy="120" r="14.5" />
+                      <text class="journey-node__num" x="278" y="120">3</text>
+                    </g>
+                    <!-- 4: Top Left -->
+                    <g class="journey-node" data-journey-node="3" tabindex="0" role="button" aria-label="Step 4: Ground Practice &amp; H Track">
+                      <circle class="journey-node__halo" cx="62" cy="36" r="19" />
+                      <circle class="journey-node__circle" cx="62" cy="36" r="14.5" />
+                      <text class="journey-node__num" x="62" y="36">4</text>
+                    </g>
+                    <!-- 5: Middle Left -->
+                    <g class="journey-node" data-journey-node="4" tabindex="0" role="button" aria-label="Step 5: Road Driving Practice">
+                      <circle class="journey-node__halo" cx="62" cy="120" r="19" />
+                      <circle class="journey-node__circle" cx="62" cy="120" r="14.5" />
+                      <text class="journey-node__num" x="62" y="120">5</text>
+                    </g>
+                    <!-- 6: Bottom Left -->
+                    <g class="journey-node" data-journey-node="5" tabindex="0" role="button" aria-label="Step 6: Licence Test &amp; Success">
+                      <circle class="journey-node__halo" cx="62" cy="204" r="19" />
+                      <circle class="journey-node__circle" cx="62" cy="204" r="14.5" />
+                      <text class="journey-node__num" x="62" y="204">6</text>
+                    </g>
+                  </g>
+
+                  <!-- Small Pink Car moving & rotating along the H road -->
+                  <g id="journey-car" transform="translate(255, 36) rotate(90)">
+                    <rect x="-15" y="-8.5" width="30" height="17" rx="6" fill="#4A123E" opacity="0.22" />
+                    <rect x="-11" y="-9.5" width="6" height="3" rx="1.2" fill="#4A123E" />
+                    <rect x="5" y="-9.5" width="6" height="3" rx="1.2" fill="#4A123E" />
+                    <rect x="-11" y="6.5" width="6" height="3" rx="1.2" fill="#4A123E" />
+                    <rect x="5" y="6.5" width="6" height="3" rx="1.2" fill="#4A123E" />
+                    <rect x="-14" y="-7.5" width="28" height="15" rx="5.5" fill="#E91E73" stroke="#FFFFFF" stroke-width="1.5" />
+                    <rect x="-6.5" y="-5" width="12" height="10" rx="3" fill="#FF85B8" />
+                    <path d="M 3 -4.5 L 7.5 -5.5 L 7.5 5.5 L 3 4.5 Z" fill="#FFF0F7" />
+                    <path d="M -5.5 -4.2 L -9 -5 L -9 5 L -5.5 4.2 Z" fill="#FCE4EC" />
+                    <circle cx="12.2" cy="-4.2" r="1.5" fill="#FFFFFF" />
+                    <circle cx="12.2" cy="4.2" r="1.5" fill="#FFFFFF" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Step Cards Stack (1 active visible at a time with smooth fade) -->
+              <div class="journey-cards-wrap">
+                <div class="journey-cards-stack" aria-live="polite">
+                  <article class="journey-step-card is-active" data-journey-card="0">
+                    <div class="journey-step-card__head">
+                      <span class="journey-step-card__badge">1</span>
+                      <span class="journey-step-card__label">Step 1 of 6</span>
+                    </div>
+                    <h3 class="journey-step-card__title">Enquiry &amp; Admission</h3>
+                    <p class="journey-step-card__desc">Call or WhatsApp us and book your seat</p>
+                  </article>
+
+                  <article class="journey-step-card" data-journey-card="1" aria-hidden="true">
+                    <div class="journey-step-card__head">
+                      <span class="journey-step-card__badge">2</span>
+                      <span class="journey-step-card__label">Step 2 of 6</span>
+                    </div>
+                    <h3 class="journey-step-card__title">Theory &amp; Road Rules</h3>
+                    <p class="journey-step-card__desc">Learn signs, rules and safety</p>
+                  </article>
+
+                  <article class="journey-step-card" data-journey-card="2" aria-hidden="true">
+                    <div class="journey-step-card__head">
+                      <span class="journey-step-card__badge">3</span>
+                      <span class="journey-step-card__label">Step 3 of 6</span>
+                    </div>
+                    <h3 class="journey-step-card__title">Vehicle Basics &amp; Controls</h3>
+                    <p class="journey-step-card__desc">Steering, gear, brake and clutch basics</p>
+                  </article>
+
+                  <article class="journey-step-card" data-journey-card="3" aria-hidden="true">
+                    <div class="journey-step-card__head">
+                      <span class="journey-step-card__badge">4</span>
+                      <span class="journey-step-card__label">Step 4 of 6</span>
+                    </div>
+                    <h3 class="journey-step-card__title">Ground Practice &amp; H Track</h3>
+                    <p class="journey-step-card__desc">Practice H track, reverse and parking</p>
+                  </article>
+
+                  <article class="journey-step-card" data-journey-card="4" aria-hidden="true">
+                    <div class="journey-step-card__head">
+                      <span class="journey-step-card__badge">5</span>
+                      <span class="journey-step-card__label">Step 5 of 6</span>
+                    </div>
+                    <h3 class="journey-step-card__title">Road Driving Practice</h3>
+                    <p class="journey-step-card__desc">Drive confidently on real Pollachi roads</p>
+                  </article>
+
+                  <article class="journey-step-card" data-journey-card="5" aria-hidden="true">
+                    <div class="journey-step-card__head">
+                      <span class="journey-step-card__badge">6</span>
+                      <span class="journey-step-card__label">Step 6 of 6</span>
+                    </div>
+                    <h3 class="journey-step-card__title">Licence Test &amp; Success</h3>
+                    <p class="journey-step-card__desc">Attend the test and get your licence</p>
+                  </article>
+                </div>
+
+                <div class="journey-progress-bar" aria-hidden="true">
+                  <span class="journey-progress-bar__fill" id="journey-progress-fill"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Owner & Training Gallery (Previous 4 Scenes, No Repetition, Owner Face Matched) -->
       <section class="women-marquee" aria-label="Women learning to ride and drive with Lady Wings">
-        <div class="women-marquee__viewport">
-          <div class="women-marquee__track">
-            <figure class="marquee-card">
-              <img src="src/assets/images/women_confident_city_1798194280195.jpg" alt="Smiling South Indian women of different ages beside pink scooters and a compact car" referrerpolicy="no-referrer" />
-              <figcaption>For Women Aged 18+</figcaption>
+        <div class="container">
+          <div class="owner-gallery owner-gallery--four">
+            <figure class="owner-gallery__card reveal">
+              <div class="owner-gallery__media">
+                <img
+                  src="src/assets/images/hero_kowsalya_face_match_1798195274304.jpg"
+                  alt="Mrs. K. Kowsalya, owner and driving instructor at Lady Wings Pollachi"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <figcaption>Mrs. K. Kowsalya — Owner &amp; Instructor</figcaption>
             </figure>
-            <figure class="marquee-card">
-              <img src="src/assets/images/two_wheeler_woman_1798194101033.jpg" alt="Woman wearing a helmet smiling on a pink gearless scooter" referrerpolicy="no-referrer" />
-              <figcaption>Gearless Scooter Learning</figcaption>
+
+            <figure class="owner-gallery__card reveal">
+              <div class="owner-gallery__media">
+                <img
+                  src="src/assets/images/two_wheeler_kowsalya_riding_1798268099525.jpg"
+                  alt="Mrs. K. Kowsalya wearing a helmet riding a blush-pink gearless scooter in Pollachi"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <figcaption>Gearless Scooter Training</figcaption>
             </figure>
-            <figure class="marquee-card">
-              <img src="src/assets/images/four_wheeler_woman_1798194103047.jpg" alt="Woman driving a compact car guided calmly by a female instructor" referrerpolicy="no-referrer" />
+
+            <figure class="owner-gallery__card reveal">
+              <div class="owner-gallery__media">
+                <img
+                  src="src/assets/images/four_wheeler_owner_face_1798268072052.jpg"
+                  alt="Mrs. K. Kowsalya calmly instructing a woman learner inside a training car"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
               <figcaption>Practical Car Driving</figcaption>
             </figure>
-            <figure class="marquee-card">
-              <img src="/assets/aistudio/WhatsApp_Image_2026-12-25_at_4.05.45_PM_4046cb0e.jpeg" alt="Mrs. Kowsalya official Lady Driving Instructor poster with Pollachi training details" referrerpolicy="no-referrer" />
-              <figcaption>Safe Drive · Confident You</figcaption>
+
+            <figure class="owner-gallery__card reveal">
+              <div class="owner-gallery__media">
+                <img
+                  src="src/assets/images/women_static_backdrop_1798266636629.jpg"
+                  alt="Women driving a white car and riding a blush-pink scooter on a sunlit avenue in Pollachi, Tamil Nadu"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <figcaption>For Women Aged 18+ · Pollachi</figcaption>
             </figure>
-            <figure class="marquee-card">
-              <img src="src/assets/images/hero_kowsalya_face_match_1798195274304.jpg" alt="Mrs. Kowsalya, owner and driving instructor at Lady Wings Pollachi" referrerpolicy="no-referrer" />
-              <figcaption>Mrs. Kowsalya — Owner &amp; Instructor</figcaption>
-            </figure>
-            <!-- Duplicate set for seamless infinite loop -->
-            <figure class="marquee-card" aria-hidden="true">
-              <img src="src/assets/images/women_confident_city_1798194280195.jpg" alt="" referrerpolicy="no-referrer" />
-              <figcaption>For Women Aged 18+</figcaption>
-            </figure>
-            <figure class="marquee-card" aria-hidden="true">
-              <img src="src/assets/images/two_wheeler_woman_1798194101033.jpg" alt="" referrerpolicy="no-referrer" />
-              <figcaption>Gearless Scooter Learning</figcaption>
-            </figure>
-            <figure class="marquee-card" aria-hidden="true">
-              <img src="src/assets/images/four_wheeler_woman_1798194103047.jpg" alt="" referrerpolicy="no-referrer" />
-              <figcaption>Practical Car Driving</figcaption>
-            </figure>
-            <figure class="marquee-card" aria-hidden="true">
-              <img src="/assets/aistudio/WhatsApp_Image_2026-12-25_at_4.05.45_PM_4046cb0e.jpeg" alt="" referrerpolicy="no-referrer" />
-              <figcaption>Safe Drive · Confident You</figcaption>
-            </figure>
-            <figure class="marquee-card" aria-hidden="true">
-              <img src="src/assets/images/hero_kowsalya_face_match_1798195274304.jpg" alt="" referrerpolicy="no-referrer" />
-              <figcaption>Mrs. Kowsalya — Owner &amp; Instructor</figcaption>
-            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3C. Women's Special Day Offers -->
+      <section class="section section--offers" id="offers">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">Special Women&rsquo;s Day Offers</span>
+            <h2 class="section-title">Women&rsquo;s Celebration &amp; Seasonal Offers</h2>
+            <p class="section-subtitle">
+              Special enrolment offers across women&rsquo;s milestone days and
+              festive seasons. Contact Mrs. K. Kowsalya at
+              <a href="tel:+918248054355" class="offers-inline-phone">8248054355</a>
+              to ask about active offers for two-wheeler and four-wheeler training.
+            </p>
+          </div>
+
+          <div class="offers-grid">
+            <article class="offer-card offer-card--rose reveal">
+              <div class="offer-card__head">
+                <span class="offer-card__date">March 8</span>
+                <span class="offer-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3c2.5 3 4 5.8 4 8.5a4 4 0 1 1-8 0C8 8.8 9.5 6 12 3Z" />
+                    <path d="M5 12c2.2.4 3.8 1.5 5 3.3" />
+                    <path d="M19 12c-2.2.4-3.8 1.5-5 3.3" />
+                    <path d="M8 20h8" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="offer-card__title">International Women&rsquo;s Day</h3>
+              <p class="offer-card__desc">
+                Celebrate women&rsquo;s independence on wheels with special
+                Women&rsquo;s Day week offers across scooter and car training
+                courses.
+              </p>
+              <a
+                href="https://wa.me/918248054355"
+                class="offer-card__cta"
+                data-whatsapp-link
+                data-whatsapp-message="Hello Lady Wings, I would like to know about International Women's Day offers."
+              >
+                Ask Offer · 8248054355
+              </a>
+            </article>
+
+            <article class="offer-card offer-card--orchid reveal">
+              <div class="offer-card__head">
+                <span class="offer-card__date">January 24</span>
+                <span class="offer-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z" />
+                    <path d="m9.5 12.2 1.8 1.8 3.5-3.8" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="offer-card__title">National Girl Child Day &amp; Students</h3>
+              <p class="offer-card__desc">
+                Encouraging young women and college students (18+) starting their
+                first confident two-wheeler or four-wheeler lessons in Pollachi.
+              </p>
+              <a
+                href="https://wa.me/918248054355"
+                class="offer-card__cta"
+                data-whatsapp-link
+                data-whatsapp-message="Hello Lady Wings, I would like to know about Student / Girl Child Day offers."
+              >
+                Ask Offer · 8248054355
+              </a>
+            </article>
+
+            <article class="offer-card offer-card--peach reveal">
+              <div class="offer-card__head">
+                <span class="offer-card__date">May</span>
+                <span class="offer-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20.5s-6.5-4.3-8.4-8.4A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 8.4 5.3c-1.9 4.1-8.4 8.4-8.4 8.4Z" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="offer-card__title">Mother&rsquo;s Day Special</h3>
+              <p class="offer-card__desc">
+                Dedicated appreciation offers for mothers and homemakers ready
+                for calm 1-on-1 training for family errands and school drops.
+              </p>
+              <a
+                href="https://wa.me/918248054355"
+                class="offer-card__cta"
+                data-whatsapp-link
+                data-whatsapp-message="Hello Lady Wings, I would like to know about Mother's Day special offers."
+              >
+                Ask Offer · 8248054355
+              </a>
+            </article>
+
+            <article class="offer-card offer-card--teal reveal">
+              <div class="offer-card__head">
+                <span class="offer-card__date">August 26</span>
+                <span class="offer-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="2.2" />
+                    <path d="M12 3v6.8" />
+                    <path d="M4.2 16.5 10 13.1" />
+                    <path d="M19.8 16.5 14 13.1" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="offer-card__title">Women&rsquo;s Equality Day</h3>
+              <p class="offer-card__desc">
+                Step onto the road on equal terms. Enquire for special offers on
+                10-day, 15-day, and 20-day practical car driving packages.
+              </p>
+              <a
+                href="https://wa.me/918248054355"
+                class="offer-card__cta"
+                data-whatsapp-link
+                data-whatsapp-message="Hello Lady Wings, I would like to know about Women's Equality Day offers."
+              >
+                Ask Offer · 8248054355
+              </a>
+            </article>
+
+            <article class="offer-card offer-card--rose reveal">
+              <div class="offer-card__head">
+                <span class="offer-card__date">Festive Seasons</span>
+                <span class="offer-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="9" r="5" />
+                    <path d="M9.5 13.5 8 21l4-2 4 2-1.5-7.5" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="offer-card__title">Navaratri, Pongal, Aadi &amp; Deepavali</h3>
+              <p class="offer-card__desc">
+                Celebrate Tamil &amp; family festivals with seasonal enrolment
+                offers for sisters, working women, and newlyweds in Pollachi.
+              </p>
+              <a
+                href="https://wa.me/918248054355"
+                class="offer-card__cta"
+                data-whatsapp-link
+                data-whatsapp-message="Hello Lady Wings, I would like to know about Festive Season special offers."
+              >
+                Ask Offer · 8248054355
+              </a>
+            </article>
+
+            <article class="offer-card offer-card--orchid reveal">
+              <div class="offer-card__head">
+                <span class="offer-card__date">Any Month</span>
+                <span class="offer-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10Z" />
+                    <path d="M9.5 10.5c0-.8.7-1.5 1.5-1.5.5 0 .9.3 1 .7.1-.4.5-.7 1-.7.8 0 1.5.7 1.5 1.5 0 1.3-2.5 2.7-2.5 2.7s-2.5-1.4-2.5-2.7Z" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="offer-card__title">Birthday Week &amp; Sister / Friend Joining</h3>
+              <p class="offer-card__desc">
+                Starting lessons on your birthday week or joining alongside a
+                sister, mother, or friend? Call us to ask about current offers.
+              </p>
+              <a
+                href="https://wa.me/918248054355"
+                class="offer-card__cta"
+                data-whatsapp-link
+                data-whatsapp-message="Hello Lady Wings, I would like to know about Birthday / Friend joining offers."
+              >
+                Ask Offer · 8248054355
+              </a>
+            </article>
+          </div>
+
+          <div class="offers-contact-banner reveal">
+            <div class="offers-contact-banner__copy">
+              <span class="offers-contact-banner__kicker">Direct Offer Enquiry</span>
+              <h3 class="offers-contact-banner__title">
+                Call or Message Mrs. K. Kowsalya for Active Women&rsquo;s Day Offers
+              </h3>
+              <p class="offers-contact-banner__text">
+                Phone &amp; WhatsApp:
+                <a href="tel:+918248054355" class="offers-contact-banner__number">+91 8248054355</a>
+                &middot; Monday to Saturday, 6:00 AM to 6:00 PM
+              </p>
+            </div>
+            <div class="offers-contact-banner__actions">
+              <a href="tel:+918248054355" class="btn btn--secondary">
+                Call 8248054355
+              </a>
+              <a
+                href="https://wa.me/918248054355"
+                class="btn btn--whatsapp"
+                data-whatsapp-link
+                data-whatsapp-message="Hello Lady Wings, I would like to know about current Women's Special Day Offers."
+              >
+                WhatsApp 8248054355
+              </a>
+              <a
+                href="mailto:ladywings1987gds@gmail.com"
+                class="btn btn--primary"
+                data-email-cta
+              >
+                Enquire Offer by Email
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -644,27 +1138,153 @@
         </div>
       </section>
 
-      <!-- 6. Instructor Introduction (Mrs. Kowsalya ONLY) -->
+      <!-- 5B. Safety Standards, Skill Roadmap & Pollachi Daily Time Slots -->
+      <section class="section section--grey" id="skills-safety">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">Driving School Standards</span>
+            <h2 class="section-title">Safety Gear, Skill Milestones &amp; Daily Timings</h2>
+            <p class="section-subtitle">
+              Designed like a complete women&rsquo;s driving academy — from
+              protective gear and dress-code comfort to clear day-by-day skill
+              milestones and flexible 1-on-1 time slots in Pollachi.
+            </p>
+          </div>
+
+          <!-- Safety & Comfort Highlights -->
+          <div class="safety-pillars-grid reveal">
+            <article class="safety-pillar-card">
+              <div class="safety-pillar-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z" />
+                  <path d="m9.5 12.2 1.8 1.8 3.5-3.8" />
+                </svg>
+              </div>
+              <h3 class="safety-pillar-card__title">Helmet &amp; Protective Gear</h3>
+              <p class="safety-pillar-card__text">
+                Helmet is compulsory during two-wheeler training. Hand and knee
+                protection are also listed for beginner practice
+                <span class="status-note">confirm availability</span>.
+              </p>
+            </article>
+
+            <article class="safety-pillar-card">
+              <div class="safety-pillar-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 14l1.8-5a2 2 0 0 1 1.9-1.3h6.6a2 2 0 0 1 1.9 1.3L19 14" />
+                  <rect x="3" y="13" width="18" height="5.5" rx="2" />
+                  <circle cx="7" cy="18.5" r="1.5" />
+                  <circle cx="17" cy="18.5" r="1.5" />
+                </svg>
+              </div>
+              <h3 class="safety-pillar-card__title">Maintained &amp; Insured Vehicles</h3>
+              <p class="safety-pillar-card__text">
+                Gearless school scooters (2 scooters stated) and school cars are
+                kept insured and regularly serviced
+                <span class="status-note">to be verified</span>.
+              </p>
+            </article>
+
+            <article class="safety-pillar-card">
+              <div class="safety-pillar-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20.5s-6.5-4.3-8.4-8.4A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 8.4 5.3c-1.9 4.1-8.4 8.4-8.4 8.4Z" />
+                </svg>
+              </div>
+              <h3 class="safety-pillar-card__title">No Special Dress Code</h3>
+              <p class="safety-pillar-card__text">
+                Wear whatever you ride or drive comfortably in everyday life —
+                churidhar, saree, or casuals with flat footwear.
+              </p>
+            </article>
+
+            <article class="safety-pillar-card">
+              <div class="safety-pillar-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </div>
+              <h3 class="safety-pillar-card__title">Daytime 1-on-1 Sessions</h3>
+              <p class="safety-pillar-card__text">
+                One-hour individual training — not crowded group batches —
+                Monday to Saturday from 6:00 AM to 6:00 PM in Pollachi.
+              </p>
+            </article>
+          </div>
+
+          <!-- Interactive Skill Mastery Roadmap -->
+          <div class="skill-roadmap-panel reveal">
+            <div class="skill-roadmap-panel__head">
+              <div>
+                <h3 class="skill-roadmap-panel__title">Lesson-by-Lesson Skill Roadmap</h3>
+                <p class="skill-roadmap-panel__note">
+                  See how complete beginners progress safely from day-one basics to confident Pollachi roads.
+                </p>
+              </div>
+              <div class="curriculum-tabs" role="tablist" aria-label="Choose vehicle skill roadmap">
+                <button
+                  type="button"
+                  class="curriculum-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-roadmap-tab="twoWheeler"
+                >
+                  Two-Wheeler Skills
+                </button>
+                <button
+                  type="button"
+                  class="curriculum-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-roadmap-tab="fourWheeler"
+                >
+                  Four-Wheeler Skills
+                </button>
+              </div>
+            </div>
+
+            <div class="roadmap-grid" id="skill-roadmap-grid" aria-live="polite">
+              <!-- Populated from js/config.js -->
+            </div>
+          </div>
+
+          <!-- Daily Batch Windows with Booking Pre-fill -->
+          <div class="slots-panel reveal">
+            <div class="slots-panel__head">
+              <h3 class="slots-panel__title">Choose a Preferred Daily Training Window</h3>
+              <p class="slots-panel__sub">
+                Select a batch time below to jump straight to the booking request form with your preferred window filled in.
+              </p>
+            </div>
+            <div class="slots-grid" id="time-slots-grid">
+              <!-- Populated from js/config.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Instructor Introduction (Mrs. K. Kowsalya ONLY) -->
       <section class="section section--blush" id="instructor">
         <div class="container">
           <div class="instructor-grid">
-            <div class="media-stack reveal">
-              <div class="media-card media-card--portrait media-card--poster">
+            <figure class="instructor-media reveal">
+              <div class="media-card media-card--portrait">
                 <img
-                  src="/assets/aistudio/WhatsApp_Image_2026-12-25_at_4.05.45_PM__1__7b713735.jpeg"
-                  alt="Mrs. Kowsalya — Two-Wheeler Driving Trainer poster featuring her portrait, Beginner-Friendly Classes, Safe and Confident Driving, Traffic Rules and Road Safety, City and Highway Driving, Pollachi, phone 8248054355"
-                  class="media-card__img media-card__img--poster"
+                  src="/assets/aistudio/WhatsApp_Image_2026-12-25_at_4.21.55_PM_48c44090.jpeg"
+                  alt="Mrs. K. Kowsalya, Owner and Driving Instructor at Lady Wings Pollachi, driving with both hands on the steering wheel"
+                  class="media-card__img media-card__img--owner"
                   referrerpolicy="no-referrer"
                 />
               </div>
-              <p class="media-caption">
-                Mrs. Kowsalya — Owner &amp; Driving Instructor, Lady Wings Pollachi.
-              </p>
-            </div>
+              <figcaption class="media-caption">
+                Mrs. K. Kowsalya — Owner &amp; Instructor, Lady Wings Pollachi
+              </figcaption>
+            </figure>
 
             <div class="reveal">
               <span class="section-kicker">Meet the Instructor</span>
-              <h2 class="section-title">Meet Mrs. Kowsalya, the Owner and Instructor at Lady Wings</h2>
+              <h2 class="section-title">Meet Mrs. K. Kowsalya, the Owner and Instructor at Lady Wings</h2>
 
               <blockquote class="instructor-quote">
                 “<span data-config="instructor.quote">Your journey, my responsibility — drive with confidence and go with freedom.</span>”
@@ -738,10 +1358,10 @@
 
           <div class="detail-split reveal">
             <div class="detail-split__media">
-              <div class="media-card media-card--vehicle float-gentle-alt">
+              <div class="media-card media-card--vehicle">
                 <img
-                  src="src/assets/images/two_wheeler_woman_1798194101033.jpg"
-                  alt="Smiling South Indian woman wearing a helmet learning to ride a pink gearless scooter on a sunny leafy street"
+                  src="src/assets/images/two_wheeler_kowsalya_riding_1798268099525.jpg"
+                  alt="Mrs. K. Kowsalya wearing a helmet riding a gearless scooter on a sunny street in Pollachi"
                   class="media-card__img"
                   referrerpolicy="no-referrer"
                 />
@@ -797,10 +1417,10 @@
 
           <div class="detail-split reveal">
             <div class="detail-split__media">
-              <div class="media-card media-card--vehicle float-gentle">
+              <div class="media-card media-card--vehicle">
                 <img
-                  src="src/assets/images/four_wheeler_woman_1798194103047.jpg"
-                  alt="Confident South Indian woman driving a compact car alongside a supportive female instructor on a tree-lined avenue"
+                  src="src/assets/images/four_wheeler_owner_face_1798268072052.jpg"
+                  alt="Mrs. K. Kowsalya guiding a woman learner driver inside a training car on a tree-lined Pollachi road"
                   class="media-card__img"
                   referrerpolicy="no-referrer"
                 />
@@ -822,7 +1442,7 @@
               <div class="fee-panel fee-panel--inline">
                 <h3 class="fee-panel__title">Four-Wheeler Fees</h3>
                 <p class="fee-panel__sub">
-                  Course fee with licence assistance fee listed separately
+                  Each 10, 15, or 20-day total includes Theory, Simulation &amp; On-Road Practical (licence assistance fee listed separately)
                 </p>
                 <ul class="fee-list" id="four-wheeler-fees">
                   <!-- Populated from js/config.js -->
@@ -863,7 +1483,7 @@
               <div class="fee-extra-box">
                 <span class="fee-extra-box__title">Refresher / Confident Drive course fee</span>
                 <span class="fee-extra-box__value" id="refresher-fee-label">
-                  Fee to be confirmed
+                  Two-Wheeler: Rs 500 / class · Four-Wheeler: Rs 850 / class
                 </span>
               </div>
               <div class="fee-extra-box">
@@ -871,6 +1491,132 @@
                 <span class="fee-extra-box__value" data-config="fees.offersNote">
                   Ask us about current offers.
                 </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7C-2. RTO Licence Guide, Document Checklist, Traffic Signs & LL Mock Quiz -->
+      <section class="section section--rto" id="rto-road-prep">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">RTO Licence &amp; Road Rules Prep</span>
+            <h2 class="section-title">Licence Guide, Document Checklist &amp; LL Practice Test</h2>
+            <p class="section-subtitle">
+              Everything a new woman rider or driver needs to get test-ready in
+              Pollachi — clear LL-to-DL steps, an interactive document checklist,
+              Indian traffic signs, and a 5-question practice quiz.
+            </p>
+          </div>
+
+          <!-- RTO Step-by-Step + Interactive Document Checklist -->
+          <div class="rto-split reveal">
+            <div class="rto-card">
+              <h3 class="rto-card__title">LL to Permanent Driving Licence (DL) Roadmap</h3>
+              <p class="rto-card__sub">
+                Optional RTO assistance is available separately (Two-Wheeler: Rs 2,000 &middot; Four-Wheeler: Rs 2,750).
+              </p>
+              <div class="rto-stages-list" id="rto-stages-grid">
+                <!-- Populated from js/config.js -->
+              </div>
+              <p class="rto-legal-note" data-config="licenceDisclaimer">
+                Driving licence approval and issuance are handled by the relevant
+                authorities and remain subject to the official RTO process and
+                applicable requirements.
+              </p>
+            </div>
+
+            <div class="rto-card">
+              <div class="rto-checklist-head">
+                <div>
+                  <h3 class="rto-card__title">Document Readiness Checklist</h3>
+                  <p class="rto-card__sub">
+                    Tick off items you already have ready before visiting Pollachi RTO.
+                  </p>
+                </div>
+                <span class="rto-progress-text" id="rto-checklist-progress">0 / 6 ready</span>
+              </div>
+
+              <div class="rto-checklist" id="rto-checklist">
+                <!-- Populated from js/config.js -->
+              </div>
+
+              <div class="rto-checklist-actions">
+                <button type="button" class="btn btn--ghost-navy btn--sm" id="rto-checklist-reset">
+                  Reset Checklist
+                </button>
+                <a
+                  href="https://wa.me/918248054355"
+                  class="btn btn--whatsapp btn--sm"
+                  data-whatsapp-link
+                  data-whatsapp-message="Hello Lady Wings, I have a question about LL / DL RTO document requirements."
+                >
+                  Ask RTO Questions · 8248054355
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Road Signs Guide + 5-Question LL Mock Quiz -->
+          <div class="signs-quiz-panel reveal">
+            <div class="signs-quiz-panel__top">
+              <div>
+                <h3 class="signs-quiz-panel__title">Indian Road Signs &amp; Learner&rsquo;s Licence Mock Test</h3>
+                <p class="signs-quiz-panel__sub">
+                  Study common Mandatory, Cautionary &amp; Informatory signs or test yourself before the Pollachi RTO computer test.
+                </p>
+              </div>
+              <div class="curriculum-tabs" role="tablist" aria-label="Road preparation mode">
+                <button
+                  type="button"
+                  class="curriculum-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-road-signs"
+                  data-prep-tab="signs"
+                >
+                  Road Signs Guide
+                </button>
+                <button
+                  type="button"
+                  class="curriculum-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-ll-quiz"
+                  data-prep-tab="quiz"
+                >
+                  5-Question LL Mock Test
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel 1: Road Signs Library -->
+            <div id="panel-road-signs" role="tabpanel">
+              <div class="sign-filters" role="tablist" aria-label="Filter traffic sign category">
+                <button type="button" class="course-filter-btn is-active" role="tab" aria-selected="true" data-sign-filter="all">
+                  All Signs
+                </button>
+                <button type="button" class="course-filter-btn" role="tab" aria-selected="false" data-sign-filter="mandatory">
+                  Mandatory
+                </button>
+                <button type="button" class="course-filter-btn" role="tab" aria-selected="false" data-sign-filter="cautionary">
+                  Cautionary
+                </button>
+                <button type="button" class="course-filter-btn" role="tab" aria-selected="false" data-sign-filter="informatory">
+                  Informatory
+                </button>
+              </div>
+
+              <div class="road-signs-grid" id="road-signs-grid">
+                <!-- Populated from js/config.js -->
+              </div>
+            </div>
+
+            <!-- Panel 2: Interactive 5-Question LL Mock Quiz -->
+            <div id="panel-ll-quiz" role="tabpanel" hidden>
+              <div class="ll-quiz-box" id="ll-quiz-container" aria-live="polite">
+                <!-- Populated from js/main.js -->
               </div>
             </div>
           </div>
@@ -1281,52 +2027,24 @@
                 <div class="form-submit-row">
                   <a
                     href="https://wa.me/918248054355"
-                    class="btn btn--primary"
+                    class="btn btn--whatsapp"
                     id="send-whatsapp-btn"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"
-                      />
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
                     </svg>
                     <span>Send via WhatsApp</span>
                   </a>
-                  <a
-                    href="mailto:ladywings1987gds@gmail.com"
-                    class="btn btn--secondary"
-                    id="send-email-btn"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                    </svg>
-                    <span>Send via Email</span>
-                  </a>
-                  <button type="submit" class="btn btn--ghost-navy" id="form-submit-btn">
-                    Submit Request
+                  <button type="submit" class="btn btn--primary" id="form-submit-btn">
+                    Send Email Enquiry
                   </button>
                 </div>
                 <p class="form-helper">
-                  Fill in the details above and send directly via WhatsApp or Email.
-                  Your slot is never confirmed until Lady Wings contacts you.
+                  Fill in the details above and click Send via WhatsApp or Send
+                  Email Enquiry. Your slot is never confirmed until Lady Wings
+                  contacts you.
                 </p>
               </form>
             </div>
@@ -1340,7 +2058,15 @@
       <div class="container">
         <div class="footer-grid">
           <div>
-            <p class="footer-brand">Lady <span>Wings</span></p>
+            <div class="footer-brand-lockup">
+              <img
+                src="/assets/aistudio/WhatsApp_Image_2026-12-26_at_11.08.27_AM_540751e3.jpeg"
+                alt="Lady Wing's official logo"
+                class="footer-logo-badge"
+                referrerpolicy="no-referrer"
+              />
+              <p class="footer-brand">Lady <span>Wings</span></p>
+            </div>
             <p class="footer-tagline" data-config="tagline">For Women, By Women</p>
             <p class="footer-desc">
               Women-focused two-wheeler and four-wheeler driving training in
@@ -1467,7 +2193,7 @@
         </div>
 
         <p class="email-modal__desc" id="email-modal-desc">
-          Answer a few quick questions below, then click send to open your email with all details filled in.
+          Fill in the details below and click Send Enquiry to deliver your message directly to Mrs. K. Kowsalya.
         </p>
 
         <div class="modal-channel-tabs" role="tablist" aria-label="Choose how to send your enquiry">
@@ -1643,62 +2369,39 @@
           </div>
 
           <button type="submit" class="btn btn--primary modal-submit-btn" id="modal-submit-btn">
-            Send Enquiry to Email
+            Send Email Enquiry
           </button>
+          <a
+            href="https://wa.me/918248054355"
+            class="btn btn--whatsapp modal-submit-btn"
+            id="modal-whatsapp-submit"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            Send via WhatsApp
+          </a>
 
           <p class="email-modal__note">
             Your slot is not confirmed until Lady Wings contacts you.
           </p>
         </form>
 
-        <!-- Step 2: Ready-to-send preview & direct launch buttons -->
+        <!-- Step 2: Direct delivery confirmation (no external Gmail/mail app needed) -->
         <div class="modal-ready" id="modal-ready" hidden>
           <div class="modal-ready__banner" id="modal-ready-banner">
-            <strong id="modal-ready-title">Email enquiry ready</strong>
+            <strong id="modal-ready-title">Enquiry Sent</strong>
             <span id="modal-ready-text">
-              Click Open in Gmail or Open Mail App below to send these details to ladywings1987gds@gmail.com.
+              Your enquiry has been sent directly to Mrs. K. Kowsalya.
             </span>
           </div>
 
-          <pre class="message-preview" id="modal-message-preview"></pre>
-
-          <div class="email-modal__actions" id="modal-email-actions">
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=ladywings1987gds%40gmail.com"
-              class="btn btn--primary"
-              id="email-modal-gmail"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open in Gmail &amp; Send
-            </a>
-            <a
-              href="mailto:ladywings1987gds@gmail.com"
-              class="btn btn--secondary"
-              id="email-modal-mailto"
-            >
-              Open Mail App &amp; Send
-            </a>
-          </div>
-
-          <div class="email-modal__actions" id="modal-whatsapp-actions" hidden>
-            <a
-              href="https://wa.me/918248054355"
-              class="btn btn--whatsapp"
-              id="modal-whatsapp-open"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open WhatsApp Chat &amp; Send
-            </a>
-          </div>
-
           <div class="email-modal__actions-row">
-            <button type="button" class="btn btn--ghost-navy btn--sm" id="modal-copy-msg-btn">
-              Copy Message
+            <button type="button" class="btn btn--secondary btn--sm" id="modal-send-another-btn">
+              Send Another Enquiry
             </button>
-            <button type="button" class="btn btn--ghost-navy btn--sm" id="modal-edit-btn">
-              Edit Answers
+            <button type="button" class="btn btn--primary btn--sm" data-close-email-modal>
+              Close
             </button>
           </div>
 
@@ -1740,99 +2443,14 @@
           </svg>
         </button>
 
-        <!-- Friendly checklist & confident woman illustration -->
-        <div class="quiz-modal__hero" aria-hidden="true">
-          <svg
-            class="quiz-modal__svg"
-            viewBox="0 0 420 128"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <!-- Soft blush horizon wash & subtle road cues -->
-            <rect width="420" height="128" fill="url(#lwQuizBg)" />
-            <g opacity="0.28" stroke="#E91E73" stroke-width="1.5">
-              <!-- Left road cone -->
-              <path d="M22 106 L31 74 L40 106 Z" fill="#FFE4F0" />
-              <line x1="25" y1="95" x2="37" y2="95" />
-              <line x1="17" y1="106" x2="45" y2="106" stroke-width="2" />
-              <!-- Subtle skyline silhouettes -->
-              <rect x="64" y="62" width="22" height="44" rx="2" fill="#F8BBD0" stroke="none" />
-              <rect x="92" y="48" width="28" height="58" rx="2" fill="#FCE7F3" stroke="none" />
-              <rect x="294" y="54" width="24" height="52" rx="2" fill="#FCE7F3" stroke="none" />
-              <!-- Right road warning triangle -->
-              <path d="M358 42 L386 90 H330 Z" fill="#FFE4F0" stroke-linejoin="round" />
-              <line x1="358" y1="58" x2="358" y2="74" stroke-width="2.2" stroke-linecap="round" />
-              <circle cx="358" cy="81" r="1.8" fill="#E91E73" stroke="none" />
-              <!-- Sparkles -->
-              <path d="M90 22 v10 M85 27 h10" stroke-linecap="round" />
-              <path d="M322 24 v8 M318 28 h8" stroke-linecap="round" />
-              <circle cx="310" cy="18" r="3" />
-              <circle cx="48" cy="40" r="2.5" />
-            </g>
-
-            <!-- Soft gear accent behind checklist -->
-            <g transform="translate(120 74)" opacity="0.32">
-              <circle cx="0" cy="0" r="22" fill="#F8BBD0" stroke="#C21863" stroke-width="1.6" stroke-dasharray="6 5" />
-              <circle cx="0" cy="0" r="10" fill="#FFF7FB" />
-            </g>
-
-            <!-- Checklist card -->
-            <g transform="translate(132 16)">
-              <rect x="0" y="6" width="96" height="102" rx="12" fill="#FFFFFF" stroke="#C21863" stroke-width="2.5" />
-              <rect x="28" y="0" width="40" height="14" rx="7" fill="#FFE4F0" stroke="#C21863" stroke-width="2.2" />
-              <!-- Item 1 checked -->
-              <circle cx="24" cy="36" r="10" fill="#FFE4F0" stroke="#E91E73" stroke-width="1.8" />
-              <path d="M19.5 36.2 L23 39.5 L29 32.5" stroke="#E91E73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              <rect x="42" y="31" width="38" height="4" rx="2" fill="#E91E73" opacity="0.65" />
-              <rect x="42" y="39" width="24" height="3" rx="1.5" fill="#F48FB1" />
-              <!-- Item 2 checked -->
-              <circle cx="24" cy="64" r="10" fill="#FFE4F0" stroke="#F25C43" stroke-width="1.8" />
-              <path d="M19.5 64.2 L23 67.5 L29 60.5" stroke="#F25C43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              <rect x="42" y="59" width="36" height="4" rx="2" fill="#F25C43" opacity="0.65" />
-              <rect x="42" y="67" width="28" height="3" rx="1.5" fill="#F8BBD0" />
-              <!-- Item 3 checked -->
-              <circle cx="24" cy="90" r="10" fill="#FFE4F0" stroke="#9C27B0" stroke-width="1.8" />
-              <path d="M19.5 90.2 L23 93.5 L29 86.5" stroke="#9C27B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              <rect x="42" y="85" width="32" height="4" rx="2" fill="#9C27B0" opacity="0.55" />
-              <rect x="42" y="93" width="20" height="3" rx="1.5" fill="#E1BEE7" />
-            </g>
-
-            <!-- Friendly South Indian woman silhouette pointing to checklist -->
-            <g transform="translate(226 14)">
-              <!-- Ponytail & hair -->
-              <path d="M40 16 C50 14 58 20 56 29 C54 35 46 33 44 26 Z" fill="#3B0D2C" />
-              <circle cx="33" cy="18" r="9.5" fill="#D49578" />
-              <path d="M23.5 18 C23.5 10 34 6 42 12 C42 16 37 18 28 19 C26 19 24.5 20 23.5 18 Z" fill="#3B0D2C" />
-              <!-- Arm reaching toward checklist -->
-              <path d="M22 36 C12 38 4 35 0 32" stroke="#D49578" stroke-width="5.5" stroke-linecap="round" />
-              <path d="M24 35 L8 35" stroke="#E91E73" stroke-width="10" stroke-linecap="round" />
-              <!-- Kurti / top -->
-              <path d="M22 32 C22 29 44 29 46 34 L50 62 L21 62 Z" fill="url(#lwQuizTop)" />
-              <!-- Dupatta scarf accent -->
-              <path d="M28 31 C34 40 42 46 49 52" stroke="#F25C43" stroke-width="3.2" stroke-linecap="round" opacity="0.9" />
-              <!-- Right arm on hip -->
-              <path d="M45 36 C54 44 54 53 45 55" stroke="#D49578" stroke-width="5" stroke-linecap="round" fill="none" />
-              <!-- Trousers / legs -->
-              <path d="M25 62 L18 106 L30 106 L35 76 L41 106 L53 106 L46 62 Z" fill="#FFF0F6" stroke="#3B0D2C" stroke-width="1.4" stroke-linejoin="round" />
-              <!-- Shoes -->
-              <path d="M16 106 H30 C30 109 27 110 18 110 C15 110 14 108 16 106 Z" fill="#3B0D2C" />
-              <path d="M41 106 H54 C56 108 55 110 51 110 H41 Z" fill="#3B0D2C" />
-            </g>
-
-            <!-- Ground line -->
-            <line x1="20" y1="124" x2="400" y2="124" stroke="#F8BBD0" stroke-width="1.5" />
-            <defs>
-              <linearGradient id="lwQuizBg" x1="0" y1="0" x2="420" y2="128" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFF5FA" />
-                <stop offset="50%" stop-color="#FFFFFF" />
-                <stop offset="100%" stop-color="#FFEDF4" />
-              </linearGradient>
-              <linearGradient id="lwQuizTop" x1="22" y1="30" x2="49" y2="62" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#E91E73" />
-                <stop offset="100%" stop-color="#9C27B0" />
-              </linearGradient>
-            </defs>
-          </svg>
+        <!-- Official Lady Wing's brand banner -->
+        <div class="quiz-modal__hero quiz-modal__brand-banner">
+          <img
+            src="/assets/aistudio/WhatsApp_Image_2026-12-26_at_11.08.27_AM_540751e3.jpeg"
+            alt="Lady Wing's official logo"
+            class="quiz-modal__logo"
+            referrerpolicy="no-referrer"
+          />
         </div>
 
         <div class="quiz-modal__body">

@@ -1,76 +1,88 @@
 /**
- * Lady Wings — Submission API Module
+ * Lady Wings — Direct Email Enquiry API Module (Web3Forms)
  *
- * All enquiry / booking-request submission code lives exclusively in this file.
- * Sends a POST request with fetch() to BOOKING_ENDPOINT (from config.js)
- * using Content-Type: "text/plain" (suitable for Google Apps Script or
- * CORS-friendly static form endpoints).
- *
- * If BOOKING_ENDPOINT is empty, it honestly returns a demo-mode result
- * without pretending the request was sent.
+ * Sends enquiry & booking payloads directly from the browser to Web3Forms
+ * (https://api.web3forms.com/submit) without any backend or SMTP secrets.
  */
 (function () {
   'use strict';
 
+  var DEFAULT_ENDPOINT = 'https://api.web3forms.com/submit';
+  var DEFAULT_ACCESS_KEY = '1eee9842-e673-4eac-9be3-63bd913d0518';
+
   /**
-   * Submit an enquiry / booking request payload.
+   * Submit an enquiry / booking request payload directly to Web3Forms.
    * @param {Object} data Validated form data object.
-   * @returns {Promise<{status: 'demo' | 'success', message: string, data?: unknown}>}
+   * @returns {Promise<{ok: boolean, status: 'success', message: string, data?: unknown}>}
    */
   async function submitBooking(data) {
     var config = window.LADY_WINGS_CONFIG || {};
     var endpoint =
-      typeof config.BOOKING_ENDPOINT === 'string'
+      typeof config.BOOKING_ENDPOINT === 'string' && config.BOOKING_ENDPOINT.trim()
         ? config.BOOKING_ENDPOINT.trim()
-        : '';
+        : DEFAULT_ENDPOINT;
+    var accessKey =
+      typeof config.WEB3FORMS_ACCESS_KEY === 'string' && config.WEB3FORMS_ACCESS_KEY.trim()
+        ? config.WEB3FORMS_ACCESS_KEY.trim()
+        : DEFAULT_ACCESS_KEY;
     var messages = config.formMessages || {};
 
-    /* Honest demo-mode guard when no backend endpoint is configured */
-    if (!endpoint) {
-      await new Promise(function (resolve) {
-        window.setTimeout(resolve, 450);
-      });
-      return {
-        status: 'demo',
-        message:
-          messages.demoMode ||
-          'Online form submission is not connected yet, so this request was not sent automatically. Please send your enquiry via WhatsApp or email.'
-      };
-    }
+    var userEmail = typeof data.email === 'string' ? data.email.trim() : '';
 
-    var payload = Object.assign({}, data, {
-      source: 'Lady Wings Website',
-      submittedAt: new Date().toISOString()
-    });
+    var payload = {
+      access_key: accessKey,
+      subject: 'New Enquiry - Lady Wings Website',
+      from_name: 'Lady Wings Website',
+      full_name: data.fullName || '',
+      phone: data.phone || '',
+      email: userEmail || 'Not provided',
+      preferred_contact_method: data.contactMethod || 'Email',
+      course_interest: data.courseLabel || data.courseInterest || data.course || '',
+      experience_level: data.experienceLevel || data.experience || 'Not specified',
+      preferred_start_date: data.preferredStartDate || 'Not specified',
+      preferred_days: data.preferredDays || 'Monday to Saturday (Flexible)',
+      preferred_time: data.preferredTime || data.time || 'Flexible (6:00 AM - 6:00 PM)',
+      location_preference: data.locationPreference || 'Not specified',
+      message: data.message || 'None',
+      age_18_plus_confirmed: data.ageConfirmed ? 'Yes' : 'No',
+      contact_consent: data.consent ? 'Yes' : 'No'
+    };
+
+    if (userEmail) {
+      payload.replyto = userEmail;
+    }
 
     var response = await fetch(endpoint, {
       method: 'POST',
       headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
       },
       body: JSON.stringify(payload)
     });
-
-    if (!response.ok) {
-      throw new Error(
-        'Request failed with status ' + response.status + '.'
-      );
-    }
 
     var responseBody = null;
     try {
       var text = await response.text();
       responseBody = text ? JSON.parse(text) : null;
     } catch (_parseErr) {
-      /* Endpoint may return a plain text confirmation */
       responseBody = null;
     }
 
+    if (!response.ok || (responseBody && responseBody.success === false)) {
+      var serverMessage =
+        responseBody && typeof responseBody.message === 'string'
+          ? responseBody.message
+          : 'Could not send email enquiry. Please try clicking "Send via WhatsApp" instead.';
+      throw new Error(serverMessage);
+    }
+
     return {
+      ok: true,
       status: 'success',
       message:
         messages.success ||
-        'Welcome to Lady Wings! Thank you for your enquiry. Your request has been received. Our team will contact you to discuss the course and availability. Your slot is not confirmed until Lady Wings contacts you.',
+        'Enquiry sent successfully. We will contact you soon.',
       data: responseBody
     };
   }

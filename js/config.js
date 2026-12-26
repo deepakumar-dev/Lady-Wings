@@ -22,8 +22,9 @@
     'Hello Lady Wings,\n\nI would like to know more about your two-wheeler / four-wheeler driving courses and available timings.\n\nThank you.';
 
   window.LADY_WINGS_CONFIG = {
-    /* API / form submission endpoint (leave empty for safe demo mode) */
-    BOOKING_ENDPOINT: '',
+    /* Form submission endpoint (Web3Forms client-side email delivery) */
+    BOOKING_ENDPOINT: 'https://api.web3forms.com/submit',
+    WEB3FORMS_ACCESS_KEY: '1eee9842-e673-4eac-9be3-63bd913d0518',
 
     /* Brand identity */
     businessName: 'Lady Wings',
@@ -32,7 +33,7 @@
     locationSummary: 'Pollachi, Tamil Nadu',
 
     /* Owner & primary contact */
-    ownerName: 'Mrs. Kowsalya',
+    ownerName: 'Mrs. K. Kowsalya',
     phoneDisplay: WHATSAPP_NUMBER,
     phoneHref: 'tel:+91' + WHATSAPP_NUMBER,
     whatsappNumber: WHATSAPP_NUMBER,
@@ -52,6 +53,7 @@
       { label: 'Home', href: '#home' },
       { label: 'About', href: '#instructor' },
       { label: 'Courses', href: '#courses' },
+      { label: 'Offers', href: '#offers' },
       { label: '2-Wheeler', href: '#two-wheeler-details' },
       { label: '4-Wheeler', href: '#four-wheeler-details' },
       { label: 'Rules & Conditions', href: '#rules-conditions' },
@@ -61,7 +63,7 @@
 
     /* Hero section copy (Section 7 of specification) */
     hero: {
-      headline: 'Learn to Ride. Learn to Drive. Move with Confidence.',
+      headline: 'Drive with Confidence. Fly with Freedom.',
       supportingCopy:
         'Women-focused two-wheeler and four-wheeler training in and around Pollachi. Learn step by step with patient guidance designed to help you become a confident, independent driver.',
       primaryCtaLabel: 'Enquire on Email',
@@ -98,34 +100,34 @@
         code: '02',
         title: 'Four-Wheeler Training',
         subtitle: 'Practical car driving training',
-        durations: '10, 15, or 20 days · 1 hour daily session',
+        durations: '10, 15, or 20 days total · includes Theory + Simulation + Road (1 hr/day)',
         description:
-          'Learn basic vehicle features, steering, control, and practical road driving guided by your progress and lesson plan.',
+          'Covers theory, simulation, basic vehicle controls, and practical road driving — all combined within your chosen 10-day, 15-day, or 20-day total.',
         highlights: [
-          'School cars available',
-          'One-to-one daily sessions unless owner confirms otherwise',
-          'Basic controls progressing to road practice',
-          'Individual scheduling Monday to Saturday'
+          'School cars available (individual 1-on-1 sessions)',
+          '10, 15, or 20 days total = Theory + Simulation + Road combined',
+          'Basic controls progressing smoothly to Pollachi road practice',
+          'Flexible Monday to Saturday scheduling'
         ],
-        note: 'Exact vehicle availability to be confirmed by Lady Wings.',
+        note: 'Exact day-by-day pace tailored to your progress by Lady Wings.',
         feeSummary: 'See fee breakdown below'
       },
       {
         id: 'refresher',
         code: '03',
         title: 'Refresher / Confidence Course',
-        subtitle: 'Confident Drive course (name to be confirmed)',
-        durations: '5-class format mentioned · session duration to be confirmed',
+        subtitle: 'Confident Drive — 2W & 4W Refresher',
+        durations: 'Two-Wheeler: Rs 500 / class · Four-Wheeler: Rs 850 / class',
         description:
-          'Designed for learners who already know the basics and want patient practice to build calm, everyday driving confidence.',
+          'Designed for learners who already know the basics and want calm, patient on-road practice to build everyday driving confidence.',
         highlights: [
-          'Ideal for existing drivers seeking confidence',
+          'Two-Wheeler Refresher: Rs 500 per class',
+          'Four-Wheeler Refresher: Rs 850 per class',
           'Individual, unhurried practice sessions',
-          'Focus areas tailored to your comfort level',
-          'Exact course name and duration to be confirmed'
+          'Focus areas tailored to your comfort level'
         ],
-        note: 'Course name, session duration, and fee to be confirmed.',
-        feeSummary: 'Fee to be confirmed'
+        note: 'Per-class refresher batches arranged individually by enquiry.',
+        feeSummary: '2W: Rs 500/class · 4W: Rs 850/class'
       }
     ],
 
@@ -181,7 +183,7 @@
         step: '02',
         title: 'Discussion',
         description:
-          'Mrs. Kowsalya discusses your goals, prior experience, preferred schedule, and suitable course option.'
+          'Mrs. K. Kowsalya discusses your goals, prior experience, preferred schedule, and suitable course option.'
       },
       {
         step: '03',
@@ -205,7 +207,7 @@
         step: '06',
         title: 'Theory, Simulation & Road Practice',
         description:
-          'Theory and simulation are mentioned (availability and schedule to be confirmed). Road practice depends on the lesson and location.'
+          'Your chosen 10, 15, or 20-day plan combines Theory, Simulation, and Practical On-Road sessions within that total duration (e.g., 15 days total across all three).'
       },
       {
         step: '07',
@@ -221,9 +223,9 @@
       }
     ],
 
-    /* Instructor Profile (Mrs. Kowsalya ONLY — Section 12) */
+    /* Instructor Profile (Mrs. K. Kowsalya ONLY — Section 12) */
     instructor: {
-      name: 'Mrs. Kowsalya',
+      name: 'Mrs. K. Kowsalya',
       role: 'Owner & Instructor, Lady Wings',
       quote:
         'Your journey, my responsibility — drive with confidence and go with freedom.',
@@ -340,21 +342,19 @@
             },
             {
               title: 'Packages & format',
-              text: '10, 15 and 20-day courses, one hour per day, individual training.'
+              text: '10, 15 and 20-day courses (1 hour per day, individual training). Choosing 10, 15, or 20 days covers Theory + Simulation + Practical Road within that exact total number of days.'
             },
             {
               title: 'What you learn',
-              text: 'Basic vehicle features and controls first, then handling, then practical road training according to your progress and lesson plan.'
+              text: 'Theory & road rules, simulation control practice, basic vehicle features, and practical on-road driving — paced within your selected 10, 15, or 20-day total.'
             },
             {
               title: 'Theory',
-              text: 'Theory classes are available. Schedule to be confirmed by Lady Wings.',
-              statusLabel: 'To be confirmed by Lady Wings'
+              text: 'Included within your chosen 10, 15, or 20-day plan (day-wise pacing adjusted to your comfort).'
             },
             {
               title: 'Simulation',
-              text: 'Simulation practice is available. Availability to be confirmed by Lady Wings.',
-              statusLabel: 'To be confirmed by Lady Wings'
+              text: 'Included within your chosen 10, 15, or 20-day plan to build control confidence before traffic.'
             },
             {
               title: 'Theory topics',
@@ -373,9 +373,9 @@
               text: 'For learners who already know the basics and want more confidence.'
             },
             {
-              title: 'Course format',
-              text: 'Five-class course. Course name, class length and fee are provisional.',
-              statusLabel: 'To be confirmed by Lady Wings'
+              title: 'Course format & fee',
+              text: 'Two-Wheeler Refresher: Rs 500 per class · Four-Wheeler Refresher: Rs 850 per class. Class schedule is arranged individually by enquiry.',
+              statusLabel: 'Per-class refresher rate'
             },
             {
               title: 'Training focus',
@@ -468,7 +468,9 @@
       fourWheelerLicenceFee: 'Rs 2,750',
       refresherCourse: {
         name: 'Refresher / Confident Drive course',
-        feeLabel: 'Fee to be confirmed'
+        twoWheelerFee: 'Rs 500 per class',
+        fourWheelerFee: 'Rs 850 per class',
+        feeLabel: 'Two-Wheeler: Rs 500 / class · Four-Wheeler: Rs 850 / class'
       }
     },
 
@@ -532,14 +534,265 @@
       }
     ],
 
-    /* Enquiry / booking-request form success message (verbatim from Section 13) */
+    /* Driving School Practical Features: Skill Roadmaps, Timings, RTO & Road Signs */
+    skillRoadmaps: {
+      twoWheeler: [
+        {
+          stage: 'Classes 1 – 2',
+          title: 'Balance, Stand & Basic Controls',
+          detail: 'Getting comfortable with scooter weight, centre/side stand, seating posture, mirrors, horn, and gentle throttle-brake control on quiet streets.'
+        },
+        {
+          stage: 'Classes 3 – 4',
+          title: 'Straight Balance & Smooth Turning',
+          detail: 'Riding steadily at slow speeds, using indicators before left/right turns, gentle U-turns, and safe stopping without foot wobble.'
+        },
+        {
+          stage: 'Classes 5 – 7',
+          title: 'Figure-8, Speed Breakers & Narrow Lanes',
+          detail: 'Controlling speed over humps, navigating curves, maintaining safe gap beside parked vehicles, and building real balance control.'
+        },
+        {
+          stage: 'Classes 8 – 10',
+          title: 'Pollachi Town Traffic & Parking',
+          detail: 'Merging calmly into Pollachi streets, handling signals/junctions, roadside parking, and independent solo riding readiness.'
+        }
+      ],
+      fourWheeler: [
+        {
+          stage: 'Days 1 – 3',
+          title: 'Cockpit Controls, Seating & Steering',
+          detail: 'Adjusting seat and mirrors, steering wheel grip, dashboard warning lights, gentle acceleration/braking, and quiet straight-line control.'
+        },
+        {
+          stage: 'Days 4 – 7',
+          title: 'Smooth Turns, Judgement & Reversing',
+          detail: 'Left-right road width judgement, timely indicator use, controlled reversing in a straight line, and neat curbside stopping.'
+        },
+        {
+          stage: 'Days 8 – 14',
+          title: 'Road Traffic, Overtaking & Parking Bays',
+          detail: 'Sharing roads calmly with two-wheelers and buses, roundabouts, parallel/angled parking practice, and gentle slope/ramp control.'
+        },
+        {
+          stage: 'Days 15 – 20',
+          title: 'Kovai Road, Highway & Independent Drive',
+          detail: 'Broader Pollachi arterial & Kovai Road stretches, lane discipline, dusk/traffic awareness, and confident solo city driving.'
+        }
+      ]
+    },
+
+    dailyTimeSlots: [
+      {
+        title: 'Early Morning Batch',
+        hours: '6:00 AM – 10:00 AM',
+        bestFor: 'Ideal for working women & low-traffic confidence practice',
+        selectValue: 'Morning (6:00 AM – 10:00 AM)',
+        accent: 'rose'
+      },
+      {
+        title: 'Midday Comfort Batch',
+        hours: '10:00 AM – 2:00 PM',
+        bestFor: 'Popular with homemakers & learners preferring quieter daytime hours',
+        selectValue: 'Midday (10:00 AM – 2:00 PM)',
+        accent: 'orchid'
+      },
+      {
+        title: 'Afternoon / College Batch',
+        hours: '2:00 PM – 6:00 PM',
+        bestFor: 'Convenient for college students & afternoon schedules',
+        selectValue: 'Afternoon (2:00 PM – 6:00 PM)',
+        accent: 'peach'
+      },
+      {
+        title: 'Flexible Custom Timing',
+        hours: 'Monday – Saturday · 1 Hour / Day',
+        bestFor: 'Reschedule easily by informing Mrs. K. Kowsalya in advance',
+        selectValue: 'Flexible (6:00 AM – 6:00 PM)',
+        accent: 'teal'
+      }
+    ],
+
+    rtoStages: [
+      {
+        step: '01',
+        title: 'Learner’s Licence (LL)',
+        detail: 'Document check, Parivahan online application support, and computerised road signs & safety test preparation at Pollachi RTO.'
+      },
+      {
+        step: '02',
+        title: '30-Day Guided Practice',
+        detail: 'Hold your LL for at least 30 days while completing practical training with visible red “L” signage and a licensed co-rider.'
+      },
+      {
+        step: '03',
+        title: 'Permanent Licence (DL) Test',
+        detail: 'Guidance on test day track manoeuvres (figure-8 for scooter, parking/reverse & road control for car) as applicable to the RTO slot.'
+      },
+      {
+        step: '04',
+        title: 'Official RTO Approval',
+        detail: 'Test assessment and licence card/digital issuance are carried out strictly by the official Pollachi RTO authorities.'
+      }
+    ],
+
+    rtoChecklist: [
+      {
+        id: 'age-proof',
+        title: 'Age Proof (18+ Years)',
+        detail: 'Aadhaar Card, Voter ID, Passport, School Transfer Certificate, or Birth Certificate.'
+      },
+      {
+        id: 'address-proof',
+        title: 'Address Proof',
+        detail: 'Aadhaar Card, Ration Card, Voter ID, Passport, or recent utility bill.'
+      },
+      {
+        id: 'photos-sign',
+        title: 'Passport Photos & Digital Signature',
+        detail: 'Recent passport-size photographs and clear signature for Parivahan application.'
+      },
+      {
+        id: 'form-medical',
+        title: 'Self-Declaration Form 1 / Medical Form 1A',
+        detail: 'Physical fitness declaration (Form 1) or doctor’s Form 1A if applicable by age/rule.'
+      },
+      {
+        id: 'existing-ll',
+        title: 'Valid Learner’s Licence (for DL Stage)',
+        detail: 'Required at least 30 days old (and under 6 months) when booking the Permanent DL test.'
+      },
+      {
+        id: 'vehicle-docs',
+        title: 'Vehicle RC, Insurance & PUC (if using own vehicle)',
+        detail: 'Valid Registration Certificate, active insurance, and Pollution Under Control certificate.'
+      }
+    ],
+
+    roadSigns: [
+      {
+        id: 'stop',
+        category: 'mandatory',
+        categoryLabel: 'Mandatory',
+        name: 'STOP',
+        meaning: 'Come to a complete halt before the stop line and check traffic before moving.'
+      },
+      {
+        id: 'no-entry',
+        category: 'mandatory',
+        categoryLabel: 'Mandatory',
+        name: 'No Entry',
+        meaning: 'Vehicles are strictly prohibited from entering this road or lane.'
+      },
+      {
+        id: 'one-way',
+        category: 'mandatory',
+        categoryLabel: 'Mandatory',
+        name: 'No Right Turn',
+        meaning: 'Right turn is prohibited ahead; follow permitted direction signs.'
+      },
+      {
+        id: 'speed-limit',
+        category: 'mandatory',
+        categoryLabel: 'Mandatory',
+        name: 'Speed Limit (40 km/h)',
+        meaning: 'Do not exceed 40 km/h in this zone; stay alert for pedestrians and junctions.'
+      },
+      {
+        id: 'u-turn-ban',
+        category: 'mandatory',
+        categoryLabel: 'Mandatory',
+        name: 'U-Turn Prohibited',
+        meaning: 'Do not make a U-turn at this stretch; continue until an authorised turning bay.'
+      },
+      {
+        id: 'school-ahead',
+        category: 'cautionary',
+        categoryLabel: 'Cautionary',
+        name: 'School Ahead',
+        meaning: 'Slow down immediately; children may cross unexpectedly near school timings.'
+      },
+      {
+        id: 'pedestrian',
+        category: 'cautionary',
+        categoryLabel: 'Cautionary',
+        name: 'Pedestrian Crossing',
+        meaning: 'Reduce speed and always yield right-of-way to people crossing at zebra stripes.'
+      },
+      {
+        id: 'narrow-road',
+        category: 'cautionary',
+        categoryLabel: 'Cautionary',
+        name: 'Narrow Road / Curve',
+        meaning: 'Carriageway narrows or bends ahead; keep left and avoid overtaking.'
+      },
+      {
+        id: 'hospital',
+        category: 'informatory',
+        categoryLabel: 'Informatory',
+        name: 'Hospital Nearby',
+        meaning: 'Medical facility close by — drive quietly, avoid unnecessary honking, keep lane clear.'
+      }
+    ],
+
+    llMockQuiz: [
+      {
+        question: '1. Which shape and colour identify a Mandatory STOP sign on Indian roads?',
+        options: [
+          'Blue circular board with white border',
+          'Red octagonal sign with white STOP letters',
+          'Yellow diamond warning board'
+        ],
+        answerIndex: 1,
+        explanation: 'STOP is always a red octagon — bring your scooter or car to a full standstill before moving.'
+      },
+      {
+        question: '2. When approaching a zebra pedestrian crossing where people are waiting to cross, what must you do?',
+        options: [
+          'Honk loudly so pedestrians wait',
+          'Accelerate quickly before they step out',
+          'Slow down, stop before the white line, and let pedestrians cross safely'
+        ],
+        answerIndex: 2,
+        explanation: 'Pedestrians always have right-of-way at marked crossings.'
+      },
+      {
+        question: '3. While practising with a Learner’s Licence (LL) on public roads, what rule applies?',
+        options: [
+          'Display a red “L” plate clearly and ride/drive under a licensed supervisor’s guidance',
+          'Drive solo on highways at any time without signage',
+          'Helmet or seatbelt is optional during practice'
+        ],
+        answerIndex: 0,
+        explanation: 'Indian Motor Vehicles rules require clear “L” plates front and back plus an instructor/licensed supervisor and safety gear.'
+      },
+      {
+        question: '4. What is the minimum age in India to apply for a gearless two-wheeler (with engine > 50cc) or car Permanent Driving Licence?',
+        options: [
+          '16 years',
+          '18 years',
+          '21 years'
+        ],
+        answerIndex: 1,
+        explanation: 'You must be 18 years or older to apply for standard scooter and car licences.'
+      },
+      {
+        question: '5. Inside a Hospital Silence Zone or near a School Ahead triangle sign, you should:',
+        options: [
+          'Use high beam and continuous horn',
+          'Slow down, keep a safe following gap, and avoid honking',
+          'Overtake slower vehicles immediately'
+        ],
+        answerIndex: 1,
+        explanation: 'Both school and hospital zones require reduced speed, extra awareness, and no unnecessary horn usage.'
+      }
+    ],
+
+    /* Enquiry / booking-request form status messages */
     formMessages: {
-      success:
-        'Welcome to Lady Wings! Thank you for your enquiry. Your request has been received. Our team will contact you to discuss the course and availability. Your slot is not confirmed until Lady Wings contacts you.',
-      demoMode:
-        'Online form submission is not connected yet, so this request was not sent automatically. Please use Send via WhatsApp or Send via Email to send your enquiry directly to Lady Wings.',
+      success: 'Enquiry sent successfully. We will contact you soon.',
       errorGeneric:
-        'We could not submit your request right now. Please try again or contact Lady Wings directly on WhatsApp or by email.'
+        'Could not send email enquiry right now. Please try clicking "Send via WhatsApp" instead or call Mrs. K. Kowsalya at 8248054355.'
     }
   };
 
